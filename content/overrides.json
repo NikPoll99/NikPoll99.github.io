@@ -1,8 +1,42 @@
 {
-  "nome-repo": {
-    "title": "Titolo più bello",
-    "summary": "Due righe su cosa fa e perché è interessante.",
-    "tech": ["Python", "FastAPI", "Docker"],
-    "demo": "https://..."
+  "Progetto-Modellistica-e-Simulazione": {
+    "title": "Modeling and Simulation",
+    "summary": "MATLAB and Simulink coursework exploring dynamic-system modeling, simulation, system identification, and control design through hands-on exercises."
+  },
+  "Progetto-Optimization-Algorithms": {
+    "title": "Optimization Algorithms",
+    "summary": "A Java Large Neighborhood Search solver for the clustered multidimensional knapsack problem, using destroy-and-repair operators to improve resource-feasible selections."
+  },
+  "SED": {
+    "summary": "An ESP32-based silent alarm prototype that detects nearby presence with an ultrasonic sensor and uses a state machine for keypad input, LED and buzzer alerts, and Bluetooth notifications."
+  },
+  "Progetto-Algoritmi": {
+    "title": "Minimal Hitting Sets",
+    "summary": "Python implementation of an exact algorithm for enumerating minimal hitting sets, with tools for matrix conversion, permutations, and runtime and resource analysis."
+  },
+  "ML": {
+    "summary": "A machine-learning study using the UCI Secondary Mushroom dataset to classify mushrooms as edible or poisonous, comparing supervised models, clustering, and tuned pipelines."
+  },
+  "Programmazione-web": {
+    "title": "Association Website and Member Voting",
+    "summary": "Web application for Tribù dei Rumori APS, combining public association pages with member registration, profiles, and a members-only voting area."
+  },
+  "IUM": {
+    "summary": "A human-computer interaction project evaluating and redesigning MyCimer, a rental-listing platform, with proposals for search, listing publication, profiles, chat, and rental management."
+  },
+  "NikPoll99": {
+    "summary": "Developer profile highlighting work and interests in robotics, artificial intelligence, and intelligent systems."
+  },
+  "DTblocklyGPT": {
+    "summary": "Prototype combining OpenAI ChatGPT and Google Blockly to help non-expert users define collaborative robot pick-and-place tasks through natural language and blocks."
+  },
+  "Collaborative-Human-Aware-Robotic-Manipulation": {
+    "summary": "ROS 2 and Gazebo workspace for simulating a collaborative human-robot task, with robot and environment models and event-driven coordination."
+  },
+  "GNN_goal_recognition": {
+    "summary": "Desktop toolkit for generating, visualizing, and analyzing grid-map path datasets for Graph Neural Network-based goal-recognition experiments."
+  },
+  "PDDLProblem": {
+    "summary": "Collection of PDDL problem formulations for a range of automated-planning tasks, ready to use as inputs to a PDDL planner."
   }
 }

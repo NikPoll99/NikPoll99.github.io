@@ -1,7 +1,7 @@
 import { writeFile, readFile, mkdir } from "node:fs/promises";
 
 const TOKEN = process.env.PORTFOLIO_TOKEN;
-if (!TOKEN) throw new Error("Manca PORTFOLIO_TOKEN");
+if (!TOKEN) throw new Error("PORTFOLIO_TOKEN is missing");
 const H = { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json" };
 
 const api = async (p) => {
@@ -30,7 +30,7 @@ async function getReadme(fullName) {
   return r.ok ? r.text() : "";
 }
 
-// Toglie immagini, link, HTML e formattazione markdown
+// Remove images, links, HTML, and Markdown formatting.
 const clean = (md) =>
   md
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
@@ -46,11 +46,11 @@ const shorten = (s) =>
 function summaryFromReadme(md, isPrivate) {
   if (!md) return "";
 
-  // 1) Blocco esplicito: <!-- portfolio: testo -->  (valido anche per i privati)
+  // 1) Explicit block: <!-- portfolio: text --> (also valid for private repositories)
   const marked = md.match(/<!--\s*portfolio:\s*([\s\S]*?)-->/i);
   if (marked) return shorten(clean(marked[1]));
 
-  // Per i privati niente estrazione automatica: il README potrebbe contenere info riservate
+  // Do not extract automatically for private repositories; their README may contain confidential information.
   if (isPrivate) return "";
 
   // 2) Primo paragrafo "vero" (salta titoli, citazioni, codice, tabelle, liste, badge, html)
@@ -64,7 +64,7 @@ function summaryFromReadme(md, isPrivate) {
   return "";
 }
 
-// ---- Selezione repo --------------------------------------------------------
+// ---- Repository selection -------------------------------------------------
 
 let overrides = {};
 try { overrides = JSON.parse(await readFile("content/overrides.json", "utf8")); } catch {}
@@ -78,7 +78,7 @@ const repos = (await allRepos()).filter(
     (!r.private || r.topics.includes("portfolio"))
 );
 
-// ---- Costruzione dati ------------------------------------------------------
+// ---- Build project data ---------------------------------------------------
 
 const projects = [];
 for (const r of repos) {
@@ -88,7 +88,7 @@ for (const r of repos) {
   const langs = Object.entries(await api(`/repos/${r.full_name}/languages`))
     .sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n]) => n);
 
-  // Ordine: override -> blocco/paragrafo del README -> description (solo pubblici)
+  // Order: override -> README block/paragraph -> description (public repositories only)
   let summary = o.summary;
   if (summary === undefined) {
     const readme = await getReadme(r.full_name);
@@ -116,6 +116,6 @@ projects.sort((a, b) => b.featured - a.featured || new Date(b.updated) - new Dat
 await mkdir("site/data", { recursive: true });
 await writeFile("site/data/projects.json", JSON.stringify(projects, null, 2));
 
-const senza = projects.filter((p) => !p.summary).map((p) => p.name);
-console.log(`Generati ${projects.length} progetti`);
-if (senza.length) console.log(`Senza descrizione: ${senza.join(", ")}`);
+const missingSummaries = projects.filter((p) => !p.summary).map((p) => p.name);
+console.log(`Generated ${projects.length} projects`);
+if (missingSummaries.length) console.log(`Missing descriptions: ${missingSummaries.join(", ")}`);

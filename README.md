@@ -1,232 +1,231 @@
-# Portfolio personale
+# Personal portfolio
 
-Sito portfolio statico ospitato su **GitHub Pages**. Mostra i miei progetti GitHub con le tecnologie usate e si aggiorna da solo tramite **GitHub Actions**.
+A static portfolio website hosted on **GitHub Pages**. It showcases my GitHub projects and their technologies, and updates automatically through **GitHub Actions**.
 
-Sito online: `https://TUO-USERNAME.github.io`
+Website: `https://nikpoll99.github.io`
 
 ---
 
-## Come funziona
+## How it works
 
 ```
-GitHub Actions (ogni giorno, a ogni push, o manualmente)
-   └─ scripts/build-data.mjs legge le API GitHub con un token segreto
-        └─ genera site/data/projects.json (solo i dati pubblicabili)
-             └─ deploy su GitHub Pages
-                  └─ il sito statico legge projects.json e mostra le card
+GitHub Actions (daily, on every push, or manually)
+   └─ scripts/build-data.mjs reads the GitHub API using a secret token
+        └─ generates site/data/projects.json (publishable data only)
+             └─ deploys to GitHub Pages
+                  └─ the static website reads projects.json and displays the cards
 ```
 
-Il token non finisce mai nel sito: resta nei *secret* di Actions. Il browser legge soltanto il file `projects.json` già generato.
+The token is never included in the website: it stays in the Actions secrets. The browser only reads the generated `projects.json` file.
 
-## Struttura del repo
+## Repository structure
 
 ```
 .
-├── .github/workflows/deploy.yml   # build + deploy (cron giornaliero)
-├── scripts/build-data.mjs         # genera site/data/projects.json
-├── content/overrides.json         # correzioni e testi scritti a mano
-├── site/                          # tutto ciò che viene pubblicato
+├── .github/workflows/deploy.yml   # build and deploy (daily schedule)
+├── scripts/build-data.mjs         # generates site/data/projects.json
+├── content/overrides.json         # manual corrections and text
+├── site/                          # published website
 │   ├── index.html
 │   ├── style.css
 │   ├── app.js
-│   └── data/projects.json         # generato, non modificare a mano
+│   └── data/projects.json         # generated; do not edit manually
 └── README.md
 ```
 
-Solo la cartella `site/` viene pubblicata. Questo README, gli script e `content/` restano nel repo ma non sono serviti dal sito.
+Only the `site/` folder is published. This README, the scripts, and `content/` remain in the repository and are not served by the website.
 
 ---
 
-## Regole di visibilità dei progetti
+## Project visibility
 
-La visibilità si controlla con i **topic** dei repo GitHub.
+Project visibility is controlled using **topics** on GitHub repositories.
 
-| Obiettivo | Topic da aggiungere |
+| Goal | Topic to add |
 |---|---|
-| Mostrare un repo **privato** (senza link al codice) | `portfolio` |
-| Mettere un progetto **in evidenza** (in alto, bordo colorato) | `featured` |
-| **Escludere** un repo pubblico | `no-portfolio` |
+| Show a **private** repository (without a code link) | `portfolio` |
+| **Feature** a project (show it first with a colored border) | `featured` |
+| **Exclude** a public repository | `no-portfolio` |
 
-Regole di default:
+Default rules:
 
-- I repo **pubblici** sono inclusi automaticamente.
-- I **fork** e i repo **archiviati** sono sempre esclusi.
-- Il repo `TUO-USERNAME.github.io` è escluso.
-- I repo **privati** compaiono solo con il topic `portfolio`, senza link al codice.
-- Le tecnologie derivano dai linguaggi del repo (i primi 4 per quantità di codice) più gli altri topic (es. `react`, `docker`). I topic `portfolio`, `featured` e `no-portfolio` non vengono mostrati come tecnologie.
+* Public repositories are included automatically.
+* Forks and archived repositories are always excluded.
+* The `NikPoll99.github.io` repository is excluded.
+* Private repositories appear only with the `portfolio` topic and have no code link.
+* Technologies are derived from the repository's languages (the top four by code volume) and its other topics (e.g. `react`, `docker`). The `portfolio`, `featured`, and `no-portfolio` topics are not shown as technologies.
 
-### Come aggiungere o togliere un topic
+### Add or remove a topic
 
-**Dal sito GitHub:** pagina del repo → ingranaggio ⚙️ accanto ad *About* → campo *Topics* → scrivi il topic, premi Invio → *Save changes*.
+**On GitHub:** open the repository page → gear icon ⚙️ next to *About* → *Topics* field → enter the topic and press Enter → *Save changes*.
 
-**Da terminale (GitHub CLI):**
+**From the terminal (GitHub CLI):**
 
 ```bash
-# Mostrare un repo privato
-gh repo edit TUO-USERNAME/nome-repo --add-topic portfolio
+# Show a private repository
+gh repo edit NikPoll99/repository-name --add-topic portfolio
 
-# Mettere in evidenza
-gh repo edit TUO-USERNAME/nome-repo --add-topic featured
+# Feature a project
+gh repo edit NikPoll99/repository-name --add-topic featured
 
-# Escludere un repo pubblico
-gh repo edit TUO-USERNAME/nome-repo --add-topic no-portfolio
+# Exclude a public repository
+gh repo edit NikPoll99/repository-name --add-topic no-portfolio
 
-# Rimuovere un topic
-gh repo edit TUO-USERNAME/nome-repo --remove-topic no-portfolio
+# Remove a topic
+gh repo edit NikPoll99/repository-name --remove-topic no-portfolio
 
-# Elenco dei repo con i loro topic
-gh repo list TUO-USERNAME --limit 100 --json name,visibility,repositoryTopics
+# List repositories and their topics
+gh repo list NikPoll99 --limit 100 --json name,visibility,repositoryTopics
 ```
 
-Note: i topic devono essere minuscoli, senza spazi (usa i trattini), max 50 caratteri. I topic dei repo pubblici sono visibili a tutti.
+Topics must be lowercase, contain no spaces (use hyphens), and be no longer than 50 characters. Topics on public repositories are visible to everyone.
 
-### Forzare l'aggiornamento
+### Force an update
 
-Dopo aver cambiato un topic il sito non si aggiorna subito. Opzioni:
+After changing a topic, the website will not update immediately. You can:
 
 ```bash
 gh workflow run deploy.yml
 ```
 
-oppure dal sito: **Actions → Build & Deploy portfolio → Run workflow**. In alternativa si aspetta il run giornaliero (06:00 UTC).
+Or go to **Actions → Build & Deploy portfolio → Run workflow** on GitHub. Otherwise, wait for the daily run (06:00 UTC).
 
 ---
 
-## Personalizzare i singoli progetti (`content/overrides.json`)
+## Customize individual projects (`content/overrides.json`)
 
-Per correggere o arricchire un progetto senza toccare il repo originale:
+Correct or enrich a project without changing its original repository:
 
 ```json
 {
-  "nome-repo": {
-    "title": "Titolo più bello",
-    "summary": "Due righe su cosa fa e perché è interessante.",
+  "repository-name": {
+    "title": "A more descriptive title",
+    "summary": "A concise description of what the project does and why it is interesting.",
     "tech": ["Python", "FastAPI", "Docker"],
-    "demo": "https://esempio.com",
+    "demo": "https://example.com",
     "hidden": false
   }
 }
 ```
 
-| Campo | Effetto |
+| Field | Effect |
 |---|---|
-| `title` | Sostituisce il nome del repo come titolo |
-| `summary` | Descrizione mostrata nella card (ha la precedenza su tutto) |
-| `tech` | Sostituisce l'elenco automatico delle tecnologie |
-| `demo` | Link a una demo online |
-| `hidden` | `true` nasconde il progetto |
+| `title` | Replaces the repository name as the title |
+| `summary` | Description shown on the card (takes precedence over all other sources) |
+| `tech` | Replaces the automatically detected technologies |
+| `demo` | Link to an online demo |
+| `hidden` | Set to `true` to hide the project |
 
-Per i repo privati la `description` di GitHub **non** viene mai pubblicata: il testo mostrato è solo quello in `summary` o nel blocco `<!-- portfolio: ... -->` del README (vedi sotto).
+For private repositories, the GitHub `description` is never published. The displayed text comes only from `summary` or the `<!-- portfolio: ... -->` block in the README (see below).
 
 ---
 
-## Descrizioni dei progetti
+## Project descriptions
 
-Ogni card mostra una breve descrizione (`summary`). Lo script la sceglie dalla prima di queste fonti che trova:
+Each card displays a short description (`summary`). The script uses the first available source in this order:
 
-| Priorità | Fonte | Repo pubblici | Repo privati |
+| Priority | Source | Public repositories | Private repositories |
 |---|---|---|---|
-| 1 | `summary` in `content/overrides.json` | sì | sì |
-| 2 | Blocco `<!-- portfolio: ... -->` nel README del progetto | sì | sì |
-| 3 | Primo paragrafo del README (senza titoli, badge, immagini, link) | sì | **mai** |
-| 4 | Description del repo su GitHub | sì | **mai** |
+| 1 | `summary` in `content/overrides.json` | Yes | Yes |
+| 2 | `<!-- portfolio: ... -->` block in the project README | Yes | Yes |
+| 3 | First README paragraph (excluding headings, badges, images, and links) | Yes | **Never** |
+| 4 | Repository description on GitHub | Yes | **Never** |
 
-Il testo viene ripulito dalla formattazione markdown e tagliato a circa 240 caratteri.
+Markdown formatting is removed, and the text is shortened to about 240 characters.
 
-### Il blocco `<!-- portfolio: ... -->`
+### The `<!-- portfolio: ... -->` block
 
-Aggiungi una riga come questa in cima al README del progetto:
+Add a line like this near the top of a project's README:
 
 ```markdown
-<!-- portfolio: App web per gestire turni di lavoro, con backend FastAPI e notifiche push. -->
+<!-- portfolio: A web app for managing work shifts, built with a FastAPI backend and push notifications. -->
 ```
 
-È un commento HTML: su GitHub non si vede, ma lo script lo legge. È il modo consigliato per i repo **privati**, perché il testo pubblicato è esattamente quello che scrivi tu.
+This is an HTML comment: it is not visible on GitHub, but the script can read it. It is the recommended option for private repositories because the published text is exactly what you provide.
 
-Per i privati l'estrazione automatica è disattivata di proposito: il README potrebbe contenere nomi di clienti, endpoint interni o altre note riservate.
+Automatic extraction is intentionally disabled for private repositories: their README files may contain client names, internal endpoints, or other confidential notes.
 
-### Progetti senza descrizione
+### Projects without a description
 
-A fine esecuzione lo script stampa l'elenco dei progetti rimasti senza descrizione:
+After running, the script prints a list of projects that still have no description:
 
 ```
-Generati 12 progetti
-Senza descrizione: progetto-a, progetto-b
+Generated 12 projects
+Missing descriptions: project-a, project-b
 ```
 
-Lo trovi nel log della Action o nel terminale se lo lanci in locale. Per completarli aggiungi il blocco `portfolio` al README del progetto oppure un `summary` in `overrides.json`.
+This appears in the Actions log or in the terminal when running locally. Add a `portfolio` block to the project's README or set a `summary` in `overrides.json` to provide a description.
 
 ---
 
-## Sviluppo in locale
+## Local development
 
-Requisiti: Node 20+, git, GitHub CLI (`gh auth login`).
+Requirements: Node.js 20+, Git, and GitHub CLI (`gh auth login`).
 
 ```bash
-# 1. genera i dati usando il tuo token gh
+# 1. Generate the data using your gh token
 PORTFOLIO_TOKEN=$(gh auth token) node scripts/build-data.mjs
 
-# 2. avvia un server statico
+# 2. Start a static server
 npx serve site
 ```
 
-Se la pagina è vuota o in console vedi un errore 404 su `data/projects.json`, il punto 1 non è stato eseguito.
+If the page is blank or the browser console shows a 404 for `data/projects.json`, step 1 has not been run.
 
-Il file `site/data/projects.json` è generato: non modificarlo a mano e, se preferisci, aggiungilo a `.gitignore` (la Action lo rigenera a ogni deploy).
-
----
-
-## Setup iniziale (una tantum)
-
-1. Crea il repo **pubblico** `TUO-USERNAME.github.io`.
-2. Crea un **fine-grained personal access token**: Settings → Developer settings → Fine-grained tokens.
-   - Repository access: *All repositories*
-   - Permessi di sola lettura: *Metadata* e *Contents*
-   - Scadenza: massimo 1 anno
-3. Salvalo come secret del repo con nome `PORTFOLIO_TOKEN` (Settings → Secrets and variables → Actions).
-4. Settings → Pages → **Source: GitHub Actions**.
-5. Fai push su `main`: il primo deploy parte da solo.
+The `site/data/projects.json` file is generated. Do not edit it manually; you can add it to `.gitignore` if you prefer, since the Action regenerates it for every deployment.
 
 ---
 
-## Manutenzione
+## Initial setup (one time)
 
-- **Il token scade** (max 1 anno). Segna la data in calendario. Per rinnovarlo: genera un nuovo token e aggiorna il secret `PORTFOLIO_TOKEN`.
-- **Nuovo progetto pubblico:** compare entro 24 ore (o subito con *Run workflow*).
-- **Nuovo progetto privato da mostrare:** aggiungi il topic `portfolio` e rilancia il workflow.
-- **Dominio personalizzato (opzionale):** Settings → Pages → Custom domain.
+1. Create the **public** `NikPoll99.github.io` repository.
+2. Create a **fine-grained personal access token**: Settings → Developer settings → Fine-grained tokens.
 
-## Problemi comuni
+   * Repository access: *All repositories*
+   * Read-only permissions: *Metadata* and *Contents*
+   * Expiration: up to one year
+3. Save it as a repository secret named `PORTFOLIO_TOKEN` (Settings → Secrets and variables → Actions).
+4. Go to Settings → Pages and set **Source: GitHub Actions**.
+5. Push to `main`; the first deployment starts automatically.
 
-| Sintomo | Causa probabile | Soluzione |
+---
+
+## Maintenance
+
+* **The token expires** (after at most one year). Add a reminder to your calendar. To renew it, generate a new token and update the `PORTFOLIO_TOKEN` secret.
+* **A new public project:** appears within 24 hours, or immediately after *Run workflow*.
+* **A new private project to show:** add the `portfolio` topic and rerun the workflow.
+* **Custom domain (optional):** Settings → Pages → Custom domain.
+
+## Common issues
+
+| Symptom | Likely cause | Solution |
 |---|---|---|
-| La Action fallisce con `401` | Token scaduto o secret errato | Rigenera il token e aggiorna `PORTFOLIO_TOKEN` |
-| Un repo privato non compare | Manca il topic `portfolio`, oppure il token non ha accesso a quel repo | Aggiungi il topic; controlla *All repositories* nel token |
-| Un repo pubblico non compare | È un fork, è archiviato, ha `no-portfolio` o `"hidden": true` | Controlla topic e `overrides.json` |
-| Una card non ha descrizione | Repo privato senza blocco `portfolio` nel README e senza override, oppure README vuoto o fatto solo di badge e titoli | Aggiungi `<!-- portfolio: ... -->` al README del progetto o un `summary` in `overrides.json` |
-| Il deploy fallisce con errore su Pages | Source non impostata su GitHub Actions | Settings → Pages → Source: GitHub Actions |
-| Ho cambiato un topic ma il sito è uguale | Il sito si aggiorna solo al prossimo run | Lancia il workflow a mano; poi ricarica con Ctrl+Shift+R |
-| `Manca PORTFOLIO_TOKEN` in locale | Variabile non impostata | Usa `PORTFOLIO_TOKEN=$(gh auth token) node scripts/build-data.mjs` |
+| The Action fails with `401` | The token has expired or the secret is incorrect | Generate a new token and update `PORTFOLIO_TOKEN` |
+| A private repository does not appear | It is missing the `portfolio` topic, or the token cannot access it | Add the topic and check *All repositories* in the token settings |
+| A public repository does not appear | It is a fork, archived, marked `no-portfolio`, or has `"hidden": true` | Check the topics and `overrides.json` |
+| A card has no description | A private repository has no `portfolio` README block or override, or its README is empty or contains only badges and headings | Add `<!-- portfolio: ... -->` to the project README or set a `summary` in `overrides.json` |
+| Deployment fails with a Pages error | The Pages source is not set to GitHub Actions | Go to Settings → Pages → Source: GitHub Actions |
+| The website does not change after a topic update | The website has not been rebuilt yet | Run the workflow manually, then reload with Ctrl+Shift+R |
+| `PORTFOLIO_TOKEN` is missing locally | The environment variable is not set | Run `PORTFOLIO_TOKEN=$(gh auth token) node scripts/build-data.mjs` |
 
 ---
 
-## Sicurezza e privacy
+## Security and privacy
 
-- **Questo repo è pubblico**: README, `overrides.json`, script e workflow sono visibili a tutti. Non inserirci nomi di clienti, dettagli riservati o token.
-- Per i progetti privati il sito pubblica **nome, tecnologie e summary**. Se il nome del repo è troppo rivelatore, usa `title` in `overrides.json`.
-- Per i repo **pubblici** il sito può riprendere automaticamente il primo paragrafo del README, che è comunque già pubblico. Per i **privati** viene letto solo il blocco `<!-- portfolio: ... -->`: controlla che non contenga informazioni riservate.
-- Non committare mai il token. Se succede, revocalo subito da GitHub e creane uno nuovo.
-- Il token ha solo permessi di lettura, ma va comunque trattato come una password.
+* **This repository is public:** the README, `overrides.json`, scripts, and workflow are visible to everyone. Do not include client names, confidential details, or tokens.
+* For private projects, the website publishes the **name, technologies, and summary**. If the repository name is too revealing, use `title` in `overrides.json`.
+* For **public** repositories, the website may automatically use the first README paragraph, which is already public. For **private** repositories, only the `<!-- portfolio: ... -->` block is read; make sure it contains no confidential information.
+* Never commit the token. If you do, revoke it on GitHub immediately and create a new one.
+* The token has read-only permissions, but should still be treated like a password.
 
 ---
 
-## Usare l'IA per aggiornare i contenuti
+## Using AI to update content
 
-L'IA è utile in locale, non nella pipeline automatica:
+AI is useful locally, not in the automated pipeline:
 
-- **Design e codice:** per rifinire `site/` (stile, accessibilità, SEO, animazioni).
-- **Descrizioni dei progetti:** apri un repo in Copilot Agent (o Antigravity) e chiedi di scrivere una frase (max 200 caratteri, concreta, senza inventare funzionalità che non vede nel codice) da inserire nel blocco `<!-- portfolio: ... -->` in cima al README. In alternativa, su più repo insieme, chiedi di generare o aggiornare `content/overrides.json` leggendo README, struttura e dipendenze.
+* **Design and code:** refine `site/` (styling, accessibility, SEO, animations).
+* **Project descriptions:** ask Copilot Agent to write a concrete sentence (up to 200 characters, without inventing features it cannot verify) for the `<!-- portfolio: ... -->` block near the top of a project's README. For several repositories, ask it to generate or update `content/overrides.json` by reading their READMEs, structure, and dependencies.
 
-La Action non usa l'IA: estrae solo il testo già presente nei README o negli override.
-
-Rileggi sempre il risultato prima del commit: l'IA tende a gonfiare i progetti e ogni frase del portfolio va poi difesa. Controlla anche che nei testi dei repo privati non finiscano informazioni riservate.
+The Action does not use AI: it only extracts text already present in READMEs or overrides.
