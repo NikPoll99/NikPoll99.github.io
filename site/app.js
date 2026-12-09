@@ -5,6 +5,16 @@ let data = [], active = null;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+const isSafeHttpUrl = (value) => {
+  if (typeof value !== "string") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 function render() {
   const list = active ? data.filter((p) => p.tech.includes(active)) : data;
   grid.innerHTML = list.map((p) => `
@@ -14,7 +24,7 @@ function render() {
       <ul class="tags">${p.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       <div class="links">
         ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">Codice</a>` : ""}
-        ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Demo</a>` : ""}
+        ${isSafeHttpUrl(p.demo) ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Demo</a>` : ""}
       </div>
     </article>`).join("");
 }

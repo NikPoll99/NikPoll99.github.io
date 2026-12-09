@@ -4,6 +4,16 @@ const TOKEN = process.env.PORTFOLIO_TOKEN;
 if (!TOKEN) throw new Error("Manca PORTFOLIO_TOKEN");
 const H = { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json" };
 
+const safeHttpUrl = (value) => {
+  if (typeof value !== "string") return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+
 const api = async (p) => {
   const r = await fetch(`https://api.github.com${p}`, { headers: H });
   if (!r.ok) throw new Error(`${p} -> ${r.status}`);
@@ -45,7 +55,7 @@ for (const r of repos) {
     summary: o.summary ?? (r.private ? "" : r.description ?? ""),
     tech: o.tech ?? [...new Set([...langs, ...r.topics.filter((t) => !META.has(t))])],
     url: r.private ? null : r.html_url,
-    demo: o.demo ?? (r.private ? null : r.homepage || null),
+    demo: safeHttpUrl(o.demo ?? (r.private ? null : r.homepage || null)),
     private: r.private,
     featured: r.topics.includes("featured"),
     stars: r.private ? 0 : r.stargazers_count,
