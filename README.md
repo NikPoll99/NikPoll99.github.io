@@ -111,12 +111,50 @@ Per correggere o arricchire un progetto senza toccare il repo originale:
 | Campo | Effetto |
 |---|---|
 | `title` | Sostituisce il nome del repo come titolo |
-| `summary` | Descrizione mostrata nella card |
+| `summary` | Descrizione mostrata nella card (ha la precedenza su tutto) |
 | `tech` | Sostituisce l'elenco automatico delle tecnologie |
 | `demo` | Link a una demo online |
 | `hidden` | `true` nasconde il progetto |
 
-Per i repo privati la `description` di GitHub **non** viene mai pubblicata: il testo mostrato è solo quello in `summary`.
+Per i repo privati la `description` di GitHub **non** viene mai pubblicata: il testo mostrato è solo quello in `summary` o nel blocco `<!-- portfolio: ... -->` del README (vedi sotto).
+
+---
+
+## Descrizioni dei progetti
+
+Ogni card mostra una breve descrizione (`summary`). Lo script la sceglie dalla prima di queste fonti che trova:
+
+| Priorità | Fonte | Repo pubblici | Repo privati |
+|---|---|---|---|
+| 1 | `summary` in `content/overrides.json` | sì | sì |
+| 2 | Blocco `<!-- portfolio: ... -->` nel README del progetto | sì | sì |
+| 3 | Primo paragrafo del README (senza titoli, badge, immagini, link) | sì | **mai** |
+| 4 | Description del repo su GitHub | sì | **mai** |
+
+Il testo viene ripulito dalla formattazione markdown e tagliato a circa 240 caratteri.
+
+### Il blocco `<!-- portfolio: ... -->`
+
+Aggiungi una riga come questa in cima al README del progetto:
+
+```markdown
+<!-- portfolio: App web per gestire turni di lavoro, con backend FastAPI e notifiche push. -->
+```
+
+È un commento HTML: su GitHub non si vede, ma lo script lo legge. È il modo consigliato per i repo **privati**, perché il testo pubblicato è esattamente quello che scrivi tu.
+
+Per i privati l'estrazione automatica è disattivata di proposito: il README potrebbe contenere nomi di clienti, endpoint interni o altre note riservate.
+
+### Progetti senza descrizione
+
+A fine esecuzione lo script stampa l'elenco dei progetti rimasti senza descrizione:
+
+```
+Generati 12 progetti
+Senza descrizione: progetto-a, progetto-b
+```
+
+Lo trovi nel log della Action o nel terminale se lo lanci in locale. Per completarli aggiungi il blocco `portfolio` al README del progetto oppure un `summary` in `overrides.json`.
 
 ---
 
@@ -165,6 +203,7 @@ Il file `site/data/projects.json` è generato: non modificarlo a mano e, se pref
 | La Action fallisce con `401` | Token scaduto o secret errato | Rigenera il token e aggiorna `PORTFOLIO_TOKEN` |
 | Un repo privato non compare | Manca il topic `portfolio`, oppure il token non ha accesso a quel repo | Aggiungi il topic; controlla *All repositories* nel token |
 | Un repo pubblico non compare | È un fork, è archiviato, ha `no-portfolio` o `"hidden": true` | Controlla topic e `overrides.json` |
+| Una card non ha descrizione | Repo privato senza blocco `portfolio` nel README e senza override, oppure README vuoto o fatto solo di badge e titoli | Aggiungi `<!-- portfolio: ... -->` al README del progetto o un `summary` in `overrides.json` |
 | Il deploy fallisce con errore su Pages | Source non impostata su GitHub Actions | Settings → Pages → Source: GitHub Actions |
 | Ho cambiato un topic ma il sito è uguale | Il sito si aggiorna solo al prossimo run | Lancia il workflow a mano; poi ricarica con Ctrl+Shift+R |
 | `Manca PORTFOLIO_TOKEN` in locale | Variabile non impostata | Usa `PORTFOLIO_TOKEN=$(gh auth token) node scripts/build-data.mjs` |
@@ -175,6 +214,7 @@ Il file `site/data/projects.json` è generato: non modificarlo a mano e, se pref
 
 - **Questo repo è pubblico**: README, `overrides.json`, script e workflow sono visibili a tutti. Non inserirci nomi di clienti, dettagli riservati o token.
 - Per i progetti privati il sito pubblica **nome, tecnologie e summary**. Se il nome del repo è troppo rivelatore, usa `title` in `overrides.json`.
+- Per i repo **pubblici** il sito può riprendere automaticamente il primo paragrafo del README, che è comunque già pubblico. Per i **privati** viene letto solo il blocco `<!-- portfolio: ... -->`: controlla che non contenga informazioni riservate.
 - Non committare mai il token. Se succede, revocalo subito da GitHub e creane uno nuovo.
 - Il token ha solo permessi di lettura, ma va comunque trattato come una password.
 
@@ -182,9 +222,11 @@ Il file `site/data/projects.json` è generato: non modificarlo a mano e, se pref
 
 ## Usare l'IA per aggiornare i contenuti
 
-L'IA (Copilot in modalità *Agent* in VS Code, oppure Antigravity) è utile in locale, non nella pipeline automatica:
+L'IA è utile in locale, non nella pipeline automatica:
 
 - **Design e codice:** per rifinire `site/` (stile, accessibilità, SEO, animazioni).
-- **Descrizioni dei progetti:** clona i repo in una cartella e chiedi all'agente di generare o aggiornare `content/overrides.json` leggendo README, struttura e dipendenze. Chiedi di non inventare funzionalità che non vede nel codice.
+- **Descrizioni dei progetti:** apri un repo in Copilot Agent (o Antigravity) e chiedi di scrivere una frase (max 200 caratteri, concreta, senza inventare funzionalità che non vede nel codice) da inserire nel blocco `<!-- portfolio: ... -->` in cima al README. In alternativa, su più repo insieme, chiedi di generare o aggiornare `content/overrides.json` leggendo README, struttura e dipendenze.
+
+La Action non usa l'IA: estrae solo il testo già presente nei README o negli override.
 
 Rileggi sempre il risultato prima del commit: l'IA tende a gonfiare i progetti e ogni frase del portfolio va poi difesa. Controlla anche che nei testi dei repo privati non finiscano informazioni riservate.
