@@ -42,6 +42,43 @@
       <div class="hero-index"><span>01</span> — A little about what I make</div>
     </section>
 
+    <section class="technology-section" id="technology-graph" aria-labelledby="technology-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore the stack</p>
+          <h2 id="technology-title">Technology graph<span class="heading-period">.</span></h2>
+        </div>
+        <p class="graph-summary" id="graph-summary"></p>
+      </div>
+      <p class="graph-intro">Each node is a technology; links connect technologies used by the same project. Larger nodes and thicker links mean more projects. Select a technology to filter the projects below.</p>
+      <div class="graph-layout">
+        <figure class="graph-figure">
+          <svg id="technology-svg" class="technology-svg" viewBox="0 0 900 540" role="img" aria-labelledby="graph-svg-title graph-svg-description">
+            <title id="graph-svg-title">Interactive graph of project technologies</title>
+            <desc id="graph-svg-description">Technologies are connected when they appear together in a project. Node size and link width indicate project counts.</desc>
+          </svg>
+          <figcaption class="graph-caption">Hover a node to highlight its connections. Drag nodes to explore the layout.</figcaption>
+        </figure>
+        <aside class="graph-legend" aria-label="Technology categories">
+          <h3>Categories</h3>
+          <ul>
+            <li><span class="legend-swatch language"></span>Language</li>
+            <li><span class="legend-swatch framework"></span>Framework</li>
+            <li><span class="legend-swatch database"></span>Database</li>
+            <li><span class="legend-swatch devops"></span>DevOps</li>
+            <li><span class="legend-swatch tool"></span>Tool and other</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="technology-filters">
+        <div class="filter-heading">
+          <h3>Filter by technology</h3>
+          <button type="button" id="clear-tech-filter" class="clear-filter" disabled>Clear filter</button>
+        </div>
+        <div id="technology-buttons" class="technology-buttons" role="group" aria-label="Filter projects by technology"></div>
+      </div>
+    </section>
+
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <div>
@@ -50,7 +87,6 @@
         </div>
         <p class="project-count" id="project-count" aria-live="polite"></p>
       </div>
-      <div id="chips" class="chips" aria-label="Filter projects by technology"></div>
       <section id="grid" class="grid" aria-label="Projects" aria-live="polite"></section>
     </section>
   </main>
