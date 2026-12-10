@@ -11,13 +11,13 @@ Website: `https://nikpoll99.github.io`
 ```
 GitHub Actions (daily, on every push, or manually)
 └─ scripts/build-data.mjs reads the GitHub API using a secret token
-   └─ generates site/data/projects.json, tech-graph.json, and build-info.json
+   └─ generates site/data/projects.json and site/data/build-info.json
       └─ scripts/prepare-pages.mjs stages the site for deployment
          └─ deploys to GitHub Pages
-            └─ the static website reads project and technology graph data
+            └─ the static website reads projects.json and displays the cards
 ```
 
-The token is never included in the website: it stays in the Actions secrets. The browser reads the generated `projects.json`, `tech-graph.json`, and `build-info.json` files.
+The token is never included in the website: it stays in the Actions secrets. The browser reads the generated `projects.json` and `build-info.json` files.
 
 The [How it works](https://nikpoll99.github.io/how-it-works.html) page shows aggregate counts, API request and rate-limit data, commit/build metadata, and the measured size of published files. Its build summary does not contain repository names, tokens, or private repository details.
 
@@ -26,10 +26,9 @@ The [How it works](https://nikpoll99.github.io/how-it-works.html) page shows agg
 ```
 .
 ├── .github/workflows/deploy.yml   # build and deploy (daily schedule)
-├── scripts/build-data.mjs         # generates project, technology graph, and build data
+├── scripts/build-data.mjs         # generates site/data/projects.json and build-info.json
 ├── scripts/prepare-pages.mjs      # stages the generated site for Pages
 ├── content/overrides.json         # manual corrections and text
-├── content/tech-aliases.json      # canonical technology names and categories
 ├── site/                          # static website source
 │   ├── index.html
 │   ├── how-it-works.html          # architecture and latest build metrics
@@ -37,7 +36,6 @@ The [How it works](https://nikpoll99.github.io/how-it-works.html) page shows agg
 │   ├── app.js
 │   └── data/
 │       ├── projects.json          # generated; do not edit manually
-│       ├── tech-graph.json         # generated; do not edit manually
 │       └── build-info.json        # aggregate build metrics; generated
 └── README.md
 ```
@@ -63,8 +61,8 @@ Default rules:
 * The `NikPoll99.github.io` repository is excluded.
 * Private repositories appear only with the `portfolio` topic and have no code link.
 * Technologies are derived from the repository's languages (the top four by code volume) and its other topics (e.g. `react`, `docker`). The `portfolio`, `featured`, and `no-portfolio` topics are not shown as technologies.
-* `tech` in `content/overrides.json` replaces detected languages and topics. Technology aliases in `content/tech-aliases.json` normalize spelling and optionally assign one of the categories `language`, `framework`, `database`, `devops`, or `tool`. Unrecognized technologies keep their displayed name and are listed in the build log.
-* The generated technology graph connects technologies that appear in the same project. If there are more than 40 nodes, single-project technologies are omitted; adjust `MAX_GRAPH_NODES` in `scripts/build-data.mjs` to change this threshold.
+* `tech` in `content/overrides.json` replaces detected languages and topics.
+* Expand **Filter projects** to search project names, descriptions, and technologies or select multiple technologies. Selected technologies use OR logic; text search narrows those results.
 
 ### Add or remove a topic
 
@@ -194,7 +192,7 @@ npx serve site-publish
 
 To check the static fallback, serve `site/` before generating data and open `how-it-works.html`; it makes no request for `build-info.json` and shows no numbers. To check live metrics, run both build commands and serve `site-publish/`. This separate staging copy enables the request only after the JSON has been generated, so the missing-file fallback produces no console error.
 
-The files in `site/data/` and the `site-publish/` staging directory are generated. Do not edit them manually; you can add them to `.gitignore` if you prefer, since the Action regenerates them for every deployment. Private projects contribute only their existing display name, technologies, and approved summary; the graph adds no repository links or source details.
+The files in `site/data/` and the `site-publish/` staging directory are generated. Do not edit them manually; you can add them to `.gitignore` if you prefer, since the Action regenerates them for every deployment.
 
 ---
 

@@ -7,12 +7,6 @@
   --line: #30332b;
   --accent: #d3fa69;
   --content: 1080px;
-  --graph-language: #8bd3ff;
-  --graph-framework: #d0a6ff;
-  --graph-database: #ffc078;
-  --graph-devops: #ff9aa8;
-  --graph-tool: #b6e3a1;
-  --graph-line: #666b60;
 }
 
 * { box-sizing: border-box; }
@@ -181,41 +175,7 @@ main,
 .hero-index span { color: var(--accent); }
 
 .projects { padding: 78px 0 92px; }
-.technology-section { padding: 68px 0 22px; border-bottom: 1px solid var(--line); }
-.technology-section[hidden] { display: none; }
-.technology-section .section-heading { margin-bottom: 14px; }
-.graph-summary { margin: 0 0 7px; color: var(--muted); font-size: .75rem; }
-.graph-intro { max-width: 720px; margin: 0 0 24px; color: var(--muted); font-size: .84rem; line-height: 1.7; }
-.graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 24px; align-items: start; }
-.graph-figure { min-width: 0; margin: 0; border: 1px solid var(--line); background: var(--surface); }
-.technology-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.graph-caption { padding: 0 16px 14px; color: var(--muted); font-size: .68rem; }
-.graph-link { stroke: var(--graph-line); opacity: 1; transition: opacity .16s ease, stroke .16s ease; }
-.graph-link.is-highlighted { stroke: var(--accent); opacity: .95; }
-.graph-link:not(.is-highlighted) { opacity: .15; }
-.graph-node { cursor: grab; touch-action: none; }
-.graph-node:active { cursor: grabbing; }
-.graph-node circle { stroke: var(--bg); stroke-width: 2; }
-.graph-node text { fill: var(--fg); font: 600 12px "Segoe UI", sans-serif; text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
-.graph-node.category-language circle,
-.legend-swatch.language { fill: var(--graph-language); background: var(--graph-language); }
-.graph-node.category-framework circle,
-.legend-swatch.framework { fill: var(--graph-framework); background: var(--graph-framework); }
-.graph-node.category-database circle,
-.legend-swatch.database { fill: var(--graph-database); background: var(--graph-database); }
-.graph-node.category-devops circle,
-.legend-swatch.devops { fill: var(--graph-devops); background: var(--graph-devops); }
-.graph-node.category-tool circle,
-.legend-swatch.tool { fill: var(--graph-tool); background: var(--graph-tool); }
-.graph-node.is-highlighted circle { stroke: var(--fg); stroke-width: 3; }
-.graph-node.is-selected circle { stroke: var(--accent); stroke-width: 4; }
-.graph-node:not(.is-highlighted) { opacity: .2; }
-.graph-legend { padding: 16px 0; }
-.graph-legend h3,
 .filter-heading h3 { margin: 0; font-size: .86rem; font-weight: 600; }
-.graph-legend ul { display: grid; gap: 13px; margin: 16px 0 0; padding: 0; color: var(--muted); font-size: .72rem; list-style: none; }
-.graph-legend li { display: flex; align-items: center; gap: 9px; }
-.legend-swatch { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; }
 .project-filters { margin: 0 0 24px; border: 1px solid var(--line); background: var(--surface); }
 .project-filters summary { min-height: 48px; padding: 14px 16px; color: var(--fg); cursor: pointer; font-size: .78rem; font-weight: 600; list-style-position: inside; }
 .project-filters summary::marker { color: var(--accent); }
@@ -234,11 +194,6 @@ main,
 .technology-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
 .technology-button:focus-visible,
 .clear-filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.technology-button.category-language { border-left: 3px solid var(--graph-language); }
-.technology-button.category-framework { border-left: 3px solid var(--graph-framework); }
-.technology-button.category-database { border-left: 3px solid var(--graph-database); }
-.technology-button.category-devops { border-left: 3px solid var(--graph-devops); }
-.technology-button.category-tool { border-left: 3px solid var(--graph-tool); }
 
 .section-heading {
   display: flex;
@@ -334,7 +289,6 @@ main,
   color: #c3c6b8;
   font-size: .67rem;
 }
-.has-tech-graph .tags { display: none; }
 
 .links { display: flex; gap: 18px; }
 
@@ -526,12 +480,6 @@ main,
     --muted: #555b50;
     --line: #c9cdc1;
     --accent: #466900;
-    --graph-language: #075985;
-    --graph-framework: #6b21a8;
-    --graph-database: #92400e;
-    --graph-devops: #9f1239;
-    --graph-tool: #3f6212;
-    --graph-line: #697064;
   }
   .tags li { color: #42483d; }
 }
@@ -565,10 +513,6 @@ main,
   .intro { max-width: 370px; font-size: .92rem; }
   .hero-index { bottom: 22px; font-size: .62rem; }
   .projects { padding: 60px 0 70px; }
-  .technology-section { padding-top: 48px; }
-  .graph-layout { grid-template-columns: 1fr; }
-  .graph-legend { padding: 0; }
-  .graph-legend ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .how-intro { padding: 60px 0 44px; }
   .how-section { padding-top: 48px; }
@@ -580,8 +524,6 @@ main,
   .site-header { height: auto; min-height: 68px; flex-wrap: wrap; gap: 12px; padding-block: 14px; }
   .site-header nav { width: 100%; justify-content: space-between; gap: 10px; margin-left: 0; }
   .site-header nav a { font-size: .7rem; }
-  .graph-figure { display: none; }
-  .graph-legend ul { grid-template-columns: 1fr 1fr; }
   .technology-button,
   .clear-filter { min-height: 44px; }
   .grid { grid-template-columns: 1fr; }

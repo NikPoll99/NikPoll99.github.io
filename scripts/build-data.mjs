@@ -1,4 +1,4 @@
-import { writeFile, readFile, mkdir, readdir, stat } from "node:fs/promises";
+import { writeFile, readFile, mkdir, readdir, stat, rm } from "node:fs/promises";
 
 const startedAt = Date.now();
 const TOKEN = process.env.PORTFOLIO_TOKEN;
@@ -36,21 +36,6 @@ async function allRepos() {
 // ---- README -> summary -----------------------------------------------------
 
 const MAX_LEN = 240;
-const MAX_GRAPH_NODES = 40;
-const TECH_CATEGORIES = new Set(["language", "framework", "database", "devops", "tool"]);
-
-const aliases = JSON.parse(await readFile("content/tech-aliases.json", "utf8"));
-const aliasMap = new Map(
-  Object.entries(aliases).map(([alias, value]) => {
-    if (!value || typeof value.name !== "string" || !value.name.trim()) {
-      throw new Error(`Invalid technology alias: ${alias}`);
-    }
-    if (value.category && !TECH_CATEGORIES.has(value.category)) {
-      throw new Error(`Invalid technology category for alias: ${alias}`);
-    }
-    return [alias.toLowerCase().trim().replace(/[\s_-]+/g, ""), value];
-  }),
-);
 
 async function getReadme(fullName) {
   const r = await request(`/repos/${fullName}/readme`, {
@@ -155,72 +140,11 @@ for (const r of repos) {
   });
 }
 
-const unrecognizedTech = new Set();
-const techCategories = new Map();
-for (const project of projects) {
-  const normalized = [];
-  for (const rawTech of project.tech) {
-    const tech = String(rawTech).trim();
-    const alias = aliasMap.get(tech.toLowerCase().replace(/[\s_-]+/g, ""));
-    if (!alias) unrecognizedTech.add(tech);
-    const label = alias?.name ?? tech;
-    if (!label) continue;
-    if (alias?.category) techCategories.set(label, alias.category);
-    if (!normalized.includes(label)) normalized.push(label);
-  }
-  project.tech = normalized;
-}
-
 projects.sort((a, b) => b.featured - a.featured || new Date(b.updated) - new Date(a.updated));
 
 await mkdir("site/data", { recursive: true });
+await rm("site/data/tech-graph.json", { force: true });
 await writeFile("site/data/projects.json", JSON.stringify(projects, null, 2));
-
-const technologyProjects = new Map();
-for (const project of projects) {
-  for (const label of project.tech) {
-    if (!technologyProjects.has(label)) {
-      technologyProjects.set(label, { projects: new Set(), category: techCategories.get(label) ?? "tool" });
-    }
-    technologyProjects.get(label).projects.add(project.name);
-  }
-}
-
-let graphNodes = [...technologyProjects.entries()].map(([label, info]) => ({
-  id: label,
-  label,
-  category: info.category,
-  projectCount: info.projects.size,
-  projects: [...info.projects],
-}));
-if (graphNodes.length > MAX_GRAPH_NODES) {
-  graphNodes = graphNodes.filter((node) => node.projectCount > 1);
-}
-
-const includedNodeIds = new Set(graphNodes.map((node) => node.id));
-const linkWeights = new Map();
-for (const project of projects) {
-  const technologyIds = project.tech.filter((tech) => includedNodeIds.has(tech));
-  for (let i = 0; i < technologyIds.length; i++) {
-    for (let j = i + 1; j < technologyIds.length; j++) {
-      const pair = [technologyIds[i], technologyIds[j]].sort();
-      const key = JSON.stringify(pair);
-      linkWeights.set(key, (linkWeights.get(key) ?? 0) + 1);
-    }
-  }
-}
-const graphLinks = [...linkWeights.entries()]
-  .map(([key, weight]) => {
-    const [source, target] = JSON.parse(key);
-    return { source, target, weight };
-  })
-  .sort((a, b) => b.weight - a.weight || a.source.localeCompare(b.source) || a.target.localeCompare(b.target));
-
-graphNodes.sort((a, b) => a.label.localeCompare(b.label));
-await writeFile(
-  "site/data/tech-graph.json",
-  JSON.stringify({ nodes: graphNodes, links: graphLinks }, null, 2),
-);
 
 async function listFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -272,10 +196,4 @@ for (let attempt = 0; attempt < 5; attempt++) {
 
 const missingDescriptions = buildInfo.repositories.withoutDescription;
 console.log(`Generated ${projects.length} projects`);
-console.log(`Generated technology graph: ${graphNodes.length} nodes, ${graphLinks.length} links`);
-console.log(
-  `Unrecognized technologies (${unrecognizedTech.size}): ${
-    [...unrecognizedTech].sort((a, b) => a.localeCompare(b)).join(", ") || "none"
-  }`,
-);
 if (missingDescriptions) console.log(`Missing descriptions: ${missingDescriptions}`);
