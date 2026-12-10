@@ -4,7 +4,9 @@ const technologySvg = document.getElementById("technology-svg");
 const technologyButtons = document.getElementById("technology-buttons");
 const clearFilterButton = document.getElementById("clear-tech-filter");
 const graphSummary = document.getElementById("graph-summary");
-let data = [], active = null;
+const searchInput = document.getElementById("project-search");
+const activeFilterCount = document.getElementById("active-filter-count");
+let data = [], selectedTechnologies = new Set(), searchQuery = "";
 let graphNodes = [], graphLinks = [];
 let nodeElements = new Map(), linkElements = new Map();
 let hoveredNode = null, draggedNode = null;
@@ -28,16 +30,23 @@ const isSafeHttpUrl = (value) => {
 };
 
 function render() {
-  const activeProjects = active
-    ? new Set(graphNodes.find((node) => node.id === active)?.projects ?? [])
-    : null;
-  const list = active
-    ? data.filter((project) => activeProjects.has(project.name))
-    : data;
+  const query = searchQuery.trim().toLowerCase();
+  const list = data.filter((project) => {
+    const technologies = Array.isArray(project.tech) ? project.tech : [];
+    const matchesTechnology =
+      selectedTechnologies.size === 0 ||
+      technologies.some((technology) => selectedTechnologies.has(technology));
+    const searchable = [project.name, project.title, project.summary, ...technologies]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    return matchesTechnology && (!query || searchable.includes(query));
+  });
   document.getElementById("project-count").textContent =
     `${String(list.length).padStart(2, "0")} ${list.length === 1 ? "project" : "projects"}`;
   if (!list.length) {
-    grid.innerHTML = '<p class="empty-state">No projects use this technology yet.</p>';
+    grid.innerHTML = '<p class="empty-state">No projects match these filters.</p>';
+    updateFilterControls();
     return;
   }
   grid.innerHTML = list.map((p, index) => `
@@ -54,28 +63,60 @@ function render() {
         ${isSafeHttpUrl(p.demo) ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>` : ""}
       </div>
     </article>`).join("");
+  updateFilterControls();
 }
 
 function setActiveTechnology(technology) {
-  active = active === technology ? null : technology;
-  renderTechnologyButtons();
+  if (selectedTechnologies.has(technology)) selectedTechnologies.delete(technology);
+  else selectedTechnologies.add(technology);
+  updateTechnologyButtons();
   updateHighlights();
   render();
 }
 
 function renderTechnologyButtons() {
   technologyButtons.replaceChildren();
+  const options = new Map();
+  for (const project of data) {
+    for (const label of Array.isArray(project.tech) ? project.tech : []) {
+      if (!options.has(label)) {
+        options.set(label, {
+          id: label,
+          label,
+          category: "tool",
+          projectCount: 0,
+        });
+      }
+      options.get(label).projectCount++;
+    }
+  }
   for (const node of graphNodes) {
+    options.set(node.id, node);
+  }
+  for (const node of [...options.values()].sort((a, b) => a.label.localeCompare(b.label))) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `technology-button category-${node.category}`;
     button.textContent = `${node.label} (${node.projectCount})`;
-    button.setAttribute("aria-pressed", String(node.id === active));
+    button.dataset.technology = node.id;
+    button.setAttribute("aria-pressed", String(selectedTechnologies.has(node.id)));
     button.addEventListener("click", () => setActiveTechnology(node.id));
     technologyButtons.append(button);
   }
-  clearFilterButton.disabled = !active;
+  updateFilterControls();
   graphSummary.textContent = `${graphNodes.length} technologies · ${graphLinks.length} connections`;
+}
+
+function updateTechnologyButtons() {
+  for (const button of technologyButtons.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(selectedTechnologies.has(button.dataset.technology)));
+  }
+}
+
+function updateFilterControls() {
+  const activeCount = selectedTechnologies.size + (searchQuery.trim() ? 1 : 0);
+  activeFilterCount.textContent = activeCount ? `· ${activeCount} active` : "";
+  clearFilterButton.disabled = activeCount === 0;
 }
 
 function svgElement(name, attributes = {}) {
@@ -218,7 +259,7 @@ function updateHighlights() {
   for (const [id, element] of nodeElements) {
     element.classList.toggle("is-highlighted", !hoveredNode || connected.has(id));
     element.classList.toggle("is-active", id === hoveredNode);
-    element.classList.toggle("is-selected", id === active);
+    element.classList.toggle("is-selected", selectedTechnologies.has(id));
   }
   for (const link of graphLinks) {
     const element = linkElements.get(`${link.source}\u0000${link.target}`);
@@ -282,9 +323,16 @@ technologySvg.addEventListener("pointerout", (event) => {
 });
 
 clearFilterButton.addEventListener("click", () => {
-  active = null;
-  renderTechnologyButtons();
+  selectedTechnologies.clear();
+  searchQuery = "";
+  searchInput.value = "";
+  updateTechnologyButtons();
   updateHighlights();
+  render();
+});
+
+searchInput.addEventListener("input", () => {
+  searchQuery = searchInput.value;
   render();
 });
 
@@ -296,6 +344,7 @@ fetch("data/projects.json")
   .then((d) => {
     if (!Array.isArray(d)) throw new Error("Project data must be an array");
     data = d;
+    renderTechnologyButtons();
     render();
   })
   .catch((error) => {

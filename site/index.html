@@ -70,13 +70,6 @@
           </ul>
         </aside>
       </div>
-      <div class="technology-filters">
-        <div class="filter-heading">
-          <h3>Filter by technology</h3>
-          <button type="button" id="clear-tech-filter" class="clear-filter" disabled>Clear filter</button>
-        </div>
-        <div id="technology-buttons" class="technology-buttons" role="group" aria-label="Filter projects by technology"></div>
-      </div>
     </section>
 
     <section class="projects" id="projects" aria-labelledby="projects-title">
@@ -87,6 +80,19 @@
         </div>
         <p class="project-count" id="project-count" aria-live="polite"></p>
       </div>
+      <details class="project-filters">
+        <summary>Filter projects <span id="active-filter-count" class="active-filter-count"></span></summary>
+        <div class="filter-panel">
+          <label class="search-label" for="project-search">Search technologies and keywords</label>
+          <input id="project-search" type="search" placeholder="Search project names, descriptions, or technologies">
+          <p class="filter-hint">Search matches project names, descriptions, and technologies. Selected technologies use OR logic; text search applies in addition.</p>
+          <div class="filter-heading">
+            <h3>Technologies</h3>
+            <button type="button" id="clear-tech-filter" class="clear-filter" disabled>Clear filters</button>
+          </div>
+          <div id="technology-buttons" class="technology-buttons" role="group" aria-label="Filter projects by technology"></div>
+        </div>
+      </details>
       <section id="grid" class="grid" aria-label="Projects" aria-live="polite"></section>
     </section>
   </main>

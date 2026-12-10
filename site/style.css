@@ -216,12 +216,20 @@ main,
 .graph-legend ul { display: grid; gap: 13px; margin: 16px 0 0; padding: 0; color: var(--muted); font-size: .72rem; list-style: none; }
 .graph-legend li { display: flex; align-items: center; gap: 9px; }
 .legend-swatch { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; }
-.technology-filters { margin-top: 24px; }
+.project-filters { margin: 0 0 24px; border: 1px solid var(--line); background: var(--surface); }
+.project-filters summary { min-height: 48px; padding: 14px 16px; color: var(--fg); cursor: pointer; font-size: .78rem; font-weight: 600; list-style-position: inside; }
+.project-filters summary::marker { color: var(--accent); }
+.active-filter-count { color: var(--muted); font-size: .7rem; font-weight: 400; }
+.filter-panel { padding: 0 16px 16px; }
+.search-label { display: block; margin-bottom: 7px; color: var(--fg); font-size: .72rem; }
+#project-search { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); color: var(--fg); font: inherit; font-size: .82rem; }
+#project-search::placeholder { color: var(--muted); }
+.filter-hint { margin: 8px 0 18px; color: var(--muted); font-size: .68rem; line-height: 1.5; }
 .filter-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.clear-filter { min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--fg); cursor: pointer; font: inherit; font-size: .7rem; }
+.clear-filter { min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--fg); cursor: pointer; font: inherit; font-size: .7rem; }
 .clear-filter:disabled { color: var(--muted); cursor: default; opacity: .7; }
 .technology-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.technology-button { min-height: 36px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--fg); cursor: pointer; font: inherit; font-size: .7rem; }
+.technology-button { min-height: 44px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--fg); cursor: pointer; font: inherit; font-size: .7rem; }
 .technology-button:hover,
 .technology-button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
 .technology-button:focus-visible,
