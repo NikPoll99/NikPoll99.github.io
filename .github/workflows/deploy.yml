@@ -1,7 +1,7 @@
 name: Build & Deploy portfolio
 on:
   push: { branches: [main] }
-  schedule: [{ cron: "0 6 * * *" }]   # ogni giorno alle 06:00 UTC
+  schedule: [{ cron: "0 6 * * *" }]   # daily at 06:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -21,8 +21,9 @@ jobs:
       - run: node scripts/build-data.mjs
         env:
           PORTFOLIO_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+      - run: node scripts/prepare-pages.mjs
       - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
+        with: { path: site-publish }
 
   deploy:
     needs: build

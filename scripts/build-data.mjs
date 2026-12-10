@@ -1,12 +1,26 @@
-import { writeFile, readFile, mkdir } from "node:fs/promises";
+import { writeFile, readFile, mkdir, readdir, stat } from "node:fs/promises";
 
+const startedAt = Date.now();
 const TOKEN = process.env.PORTFOLIO_TOKEN;
 if (!TOKEN) throw new Error("PORTFOLIO_TOKEN is missing");
 const H = { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json" };
 
+let apiRequests = 0;
+let rateLimitRemaining = null;
+
+async function request(path, headers = H) {
+  apiRequests++;
+  const r = await fetch(`https://api.github.com${path}`, { headers });
+  const remainingHeader = r.headers.get("x-ratelimit-remaining");
+  if (remainingHeader !== null && /^\d+$/.test(remainingHeader)) {
+    rateLimitRemaining = Number(remainingHeader);
+  }
+  return r;
+}
+
 const api = async (p) => {
-  const r = await fetch(`https://api.github.com${p}`, { headers: H });
-  if (!r.ok) throw new Error(`${p} -> ${r.status}`);
+  const r = await request(p);
+  if (!r.ok) throw new Error(`GitHub API request failed (${r.status})`);
   return r.json();
 };
 
@@ -24,8 +38,8 @@ async function allRepos() {
 const MAX_LEN = 240;
 
 async function getReadme(fullName) {
-  const r = await fetch(`https://api.github.com/repos/${fullName}/readme`, {
-    headers: { ...H, Accept: "application/vnd.github.raw+json" },
+  const r = await request(`/repos/${fullName}/readme`, {
+    ...H, Accept: "application/vnd.github.raw+json",
   });
   return r.ok ? r.text() : "";
 }
@@ -53,7 +67,7 @@ function summaryFromReadme(md, isPrivate) {
   // Do not extract automatically for private repositories; their README may contain confidential information.
   if (isPrivate) return "";
 
-  // 2) Primo paragrafo "vero" (salta titoli, citazioni, codice, tabelle, liste, badge, html)
+  // 2) First "real" paragraph (skip headings, quotes, code, tables, lists, badges, and HTML)
   const blocks = md.replace(/<!--[\s\S]*?-->/g, "").split(/\n\s*\n/);
   for (const block of blocks) {
     const t = block.trim();
@@ -70,20 +84,35 @@ let overrides = {};
 try { overrides = JSON.parse(await readFile("content/overrides.json", "utf8")); } catch {}
 
 const META = new Set(["portfolio", "featured", "no-portfolio"]);
-const repos = (await allRepos()).filter(
-  (r) =>
-    !r.fork && !r.archived &&
-    r.name !== `${r.owner.login}.github.io` &&
-    !r.topics.includes("no-portfolio") &&
-    (!r.private || r.topics.includes("portfolio"))
-);
+const all = await allRepos();
+const exclusions = {
+  fork: 0,
+  archived: 0,
+  noPortfolio: 0,
+  hidden: 0,
+  privateWithoutTopic: 0,
+  other: 0,
+};
+const repos = [];
+
+for (const r of all) {
+  if (r.fork) exclusions.fork++;
+  else if (r.archived) exclusions.archived++;
+  else if (r.name === `${r.owner.login}.github.io`) exclusions.other++;
+  else if (r.topics.includes("no-portfolio")) exclusions.noPortfolio++;
+  else if (r.private && !r.topics.includes("portfolio")) exclusions.privateWithoutTopic++;
+  else repos.push(r);
+}
 
 // ---- Build project data ---------------------------------------------------
 
 const projects = [];
 for (const r of repos) {
   const o = overrides[r.name] ?? {};
-  if (o.hidden) continue;
+  if (o.hidden) {
+    exclusions.hidden++;
+    continue;
+  }
 
   const langs = Object.entries(await api(`/repos/${r.full_name}/languages`))
     .sort((a, b) => b[1] - a[1]).slice(0, 4).map(([n]) => n);
@@ -116,6 +145,54 @@ projects.sort((a, b) => b.featured - a.featured || new Date(b.updated) - new Dat
 await mkdir("site/data", { recursive: true });
 await writeFile("site/data/projects.json", JSON.stringify(projects, null, 2));
 
-const missingSummaries = projects.filter((p) => !p.summary).map((p) => p.name);
+async function listFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const nested = await Promise.all(entries.map(async (entry) => {
+    const path = `${directory}/${entry.name}`;
+    if (entry.isDirectory()) return listFiles(path);
+    return entry.isFile() ? [path] : [];
+  }));
+  return nested.flat();
+}
+
+async function siteSize() {
+  const files = await listFiles("site");
+  const sizes = await Promise.all(files.map(async (file) => (await stat(file)).size));
+  return { files: files.length, bytes: sizes.reduce((total, size) => total + size, 0) };
+}
+
+const buildInfo = {
+  builtAt: new Date(startedAt).toISOString(),
+  durationSeconds: 0,
+  trigger: process.env.GITHUB_EVENT_NAME || null,
+  commit: {
+    sha: process.env.GITHUB_SHA ? process.env.GITHUB_SHA.slice(0, 7) : null,
+    url: process.env.GITHUB_SHA
+      ? `https://github.com/NikPoll99/NikPoll99.github.io/commit/${process.env.GITHUB_SHA}`
+      : null,
+  },
+  repositories: {
+    read: all.length,
+    included: projects.length,
+    excluded: Object.values(exclusions).reduce((total, count) => total + count, 0),
+    exclusions,
+    privatePublished: projects.filter((project) => project.private).length,
+    withoutDescription: projects.filter((project) => !project.summary).length,
+  },
+  api: { requests: apiRequests, rateLimitRemaining },
+  site: { files: 0, bytes: 0 },
+};
+
+const buildInfoPath = "site/data/build-info.json";
+for (let attempt = 0; attempt < 5; attempt++) {
+  buildInfo.durationSeconds = Number(((Date.now() - startedAt) / 1000).toFixed(1));
+  buildInfo.site = await siteSize();
+  await writeFile(buildInfoPath, JSON.stringify(buildInfo, null, 2));
+  const actualSize = await siteSize();
+  if (actualSize.files === buildInfo.site.files && actualSize.bytes === buildInfo.site.bytes) break;
+  if (attempt === 4) throw new Error("Could not finalize site size in build-info.json");
+}
+
+const missingDescriptions = buildInfo.repositories.withoutDescription;
 console.log(`Generated ${projects.length} projects`);
-if (missingSummaries.length) console.log(`Missing descriptions: ${missingSummaries.join(", ")}`);
+if (missingDescriptions) console.log(`Missing descriptions: ${missingDescriptions}`);

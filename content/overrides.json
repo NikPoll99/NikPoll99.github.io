@@ -24,9 +24,6 @@
   "IUM": {
     "summary": "A human-computer interaction project evaluating and redesigning MyCimer, a rental-listing platform, with proposals for search, listing publication, profiles, chat, and rental management."
   },
-  "NikPoll99": {
-    "summary": "Developer profile highlighting work and interests in robotics, artificial intelligence, and intelligent systems."
-  },
   "DTblocklyGPT": {
     "summary": "Prototype combining OpenAI ChatGPT and Google Blockly to help non-expert users define collaborative robot pick-and-place tasks through natural language and blocks."
   },

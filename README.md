@@ -10,30 +10,37 @@ Website: `https://nikpoll99.github.io`
 
 ```
 GitHub Actions (daily, on every push, or manually)
-   └─ scripts/build-data.mjs reads the GitHub API using a secret token
-        └─ generates site/data/projects.json (publishable data only)
-             └─ deploys to GitHub Pages
-                  └─ the static website reads projects.json and displays the cards
+└─ scripts/build-data.mjs reads the GitHub API using a secret token
+   └─ generates site/data/projects.json and site/data/build-info.json
+      └─ scripts/prepare-pages.mjs stages the site for deployment
+         └─ deploys to GitHub Pages
+            └─ the static website reads projects.json and displays the cards
 ```
 
-The token is never included in the website: it stays in the Actions secrets. The browser only reads the generated `projects.json` file.
+The token is never included in the website: it stays in the Actions secrets. The browser reads the generated `projects.json` and `build-info.json` files.
+
+The [How it works](https://nikpoll99.github.io/how-it-works.html) page shows aggregate counts, API request and rate-limit data, commit/build metadata, and the measured size of published files. Its build summary does not contain repository names, tokens, or private repository details.
 
 ## Repository structure
 
 ```
 .
 ├── .github/workflows/deploy.yml   # build and deploy (daily schedule)
-├── scripts/build-data.mjs         # generates site/data/projects.json
+├── scripts/build-data.mjs         # generates site/data/projects.json and build-info.json
+├── scripts/prepare-pages.mjs      # stages the generated site for Pages
 ├── content/overrides.json         # manual corrections and text
-├── site/                          # published website
+├── site/                          # static website source
 │   ├── index.html
+│   ├── how-it-works.html          # architecture and latest build metrics
 │   ├── style.css
 │   ├── app.js
-│   └── data/projects.json         # generated; do not edit manually
+│   └── data/
+│       ├── projects.json          # generated; do not edit manually
+│       └── build-info.json        # aggregate build metrics; generated
 └── README.md
 ```
 
-Only the `site/` folder is published. This README, the scripts, and `content/` remain in the repository and are not served by the website.
+Only files from `site/` are published; Actions stages a copy in `site-publish/` and enables the build-data request there. This README, the scripts, and `content/` are not served by the website.
 
 ---
 
@@ -147,14 +154,14 @@ Automatic extraction is intentionally disabled for private repositories: their R
 
 ### Projects without a description
 
-After running, the script prints a list of projects that still have no description:
+After running, the script prints the number of projects that still have no description (not their names):
 
 ```
 Generated 12 projects
-Missing descriptions: project-a, project-b
+Missing descriptions: 2
 ```
 
-This appears in the Actions log or in the terminal when running locally. Add a `portfolio` block to the project's README or set a `summary` in `overrides.json` to provide a description.
+This appears in the Actions log or in the terminal when running locally. Add a `portfolio` block to the project's README or set a `summary` in `overrides.json` to provide a description. `build-info.json` records that count without listing repository names.
 
 ---
 
@@ -162,17 +169,28 @@ This appears in the Actions log or in the terminal when running locally. Add a `
 
 Requirements: Node.js 20+, Git, and GitHub CLI (`gh auth login`).
 
+**PowerShell (Windows):**
+
+```powershell
+$env:PORTFOLIO_TOKEN = (gh auth token)
+node scripts/build-data.mjs
+node scripts/prepare-pages.mjs
+npx serve site-publish
+```
+
+**Bash:**
+
 ```bash
 # 1. Generate the data using your gh token
 PORTFOLIO_TOKEN=$(gh auth token) node scripts/build-data.mjs
 
 # 2. Start a static server
-npx serve site
+npx serve site-publish
 ```
 
-If the page is blank or the browser console shows a 404 for `data/projects.json`, step 1 has not been run.
+To check the static fallback, serve `site/` before generating data and open `how-it-works.html`; it makes no request for `build-info.json` and shows no numbers. To check live metrics, run both build commands and serve `site-publish/`. This separate staging copy enables the request only after the JSON has been generated, so the missing-file fallback produces no console error.
 
-The `site/data/projects.json` file is generated. Do not edit it manually; you can add it to `.gitignore` if you prefer, since the Action regenerates it for every deployment.
+The files in `site/data/` and the `site-publish/` staging directory are generated. Do not edit them manually; you can add them to `.gitignore` if you prefer, since the Action regenerates them for every deployment.
 
 ---
 

@@ -325,7 +325,154 @@ main,
   font-size: .72rem;
 }
 
+.footer-links {
+  display: flex;
+  gap: 22px;
+}
+
 .footer-dot { padding: 0 4px; color: var(--accent); }
+
+.how-page { padding-bottom: 24px; }
+
+.how-intro {
+  padding: 78px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.how-intro h1 {
+  margin: 22px 0 18px;
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 550;
+  letter-spacing: -.075em;
+  line-height: 1;
+}
+
+.how-lead,
+.prose {
+  max-width: 720px;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.8;
+}
+
+.how-lead { margin: 0; }
+.how-section { padding: 62px 0 18px; }
+.how-section .section-heading { margin-bottom: 22px; }
+.how-section .section-heading h2 { font-size: 2rem; }
+
+.pipeline {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.pipeline-svg { display: block; width: 100%; height: auto; }
+.pipeline-node rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.pipeline-title { fill: var(--fg); font: 600 15px "Segoe UI", sans-serif; text-anchor: middle; }
+.pipeline-caption { fill: var(--muted); font: 12px "Segoe UI", sans-serif; text-anchor: middle; }
+.pipeline-path { fill: none; stroke: var(--accent); stroke-dasharray: 4 7; stroke-width: 2; }
+.pipeline-pulse { fill: var(--accent); animation: pipeline-flow 3.2s linear infinite; }
+.pipeline figcaption { margin-top: 12px; }
+
+@keyframes pipeline-flow {
+  from { transform: translateX(-190px); }
+  to { transform: translateX(190px); }
+}
+
+.pipeline-steps,
+.decision-list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: steps;
+}
+
+.pipeline-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pipeline-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.6;
+}
+
+.pipeline-steps strong { color: var(--fg); font-size: .78rem; }
+.pipeline-steps code,
+.prose code { color: var(--accent); font-family: Consolas, monospace; font-size: .9em; }
+.prose { margin: 0 0 18px; }
+.prose em { color: var(--fg); font-style: normal; }
+
+.build-summary {
+  margin: 28px 0 14px;
+  color: var(--accent);
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.metric-grid[hidden] { display: none; }
+
+.metric-grid > div {
+  min-height: 86px;
+  padding: 16px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.metric-grid dt {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: .67rem;
+  line-height: 1.4;
+}
+
+.metric-grid dd {
+  margin: 0;
+  color: var(--fg);
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.metric-grid dd a { color: var(--accent); text-underline-offset: 3px; }
+.exclusion-grid { margin-top: 14px; }
+
+.decision-list { border-top: 1px solid var(--line); }
+
+.decision-list li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.decision-list h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 550;
+}
+
+.decision-list p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.7;
+}
+
+.source-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 
 @media (max-width: 700px) {
   .site-header,
@@ -356,6 +503,11 @@ main,
   .intro { max-width: 370px; font-size: .92rem; }
   .hero-index { bottom: 22px; font-size: .62rem; }
   .projects { padding: 60px 0 70px; }
+
+  .how-intro { padding: 60px 0 44px; }
+  .how-section { padding-top: 48px; }
+  .pipeline-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 520px) {
@@ -371,6 +523,12 @@ main,
   .card:first-child { padding-top: 22px; }
   .card p { margin-bottom: 18px; }
   .site-footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 0; }
+  .footer-links { flex-direction: column; gap: 8px; }
+  .pipeline { padding: 12px; }
+  .pipeline-title { font-size: 13px; }
+  .pipeline-caption { font-size: 10px; }
+  .metric-grid > div { padding: 12px; }
+  .source-links { flex-direction: column; gap: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -380,4 +538,6 @@ main,
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+
+  .pipeline-pulse { animation: none; }
 }
