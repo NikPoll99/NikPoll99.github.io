@@ -1,80 +1,80 @@
 {
   "Progetto-Modellistica-e-Simulazione": {
     "title": "Modeling and Simulation",
-    "summary": "MATLAB and Simulink coursework exploring dynamic-system modeling, simulation, system identification, and control design through hands-on exercises.",
+    "summary": "MATLAB and Simulink coursework for modeling and simulating dynamic systems, combining system identification and control design with hands-on experiments and quantitative result analysis.",
     "tech": ["MATLAB", "Simulink"]
   },
   "Progetto-Optimization-Algorithms": {
     "title": "Optimization Algorithms",
-    "summary": "A Java Large Neighborhood Search solver for the clustered multidimensional knapsack problem, using destroy-and-repair operators to improve resource-feasible selections.",
+    "summary": "A Java implementation of Large Neighborhood Search for the clustered multidimensional knapsack problem, using destroy-and-repair operators and feasibility checks to explore and improve resource-constrained solutions.",
     "tech": ["Java", "Maven"]
   },
   "SED": {
     "title": "Digital Electronics Systems",
-    "summary": "An ESP32-based silent alarm prototype that detects nearby presence with an ultrasonic sensor and uses a state machine for keypad input, LED and buzzer alerts, and Bluetooth notifications.",
+    "summary": "An ESP32-based silent alarm prototype that combines ultrasonic presence detection with a state machine for keypad authentication, visual and audible alerts, and Bluetooth notifications, with hardware and firmware developed for practical operation.",
     "tech": ["C++", "Arduino", "ESP32", "Bluetooth"]
   },
   "Progetto-Algoritmi": {
     "title": "Minimal Hitting Sets",
-    "summary": "Python implementation of an exact algorithm for enumerating minimal hitting sets, with tools for matrix conversion, permutations, and runtime and resource analysis.",
+    "summary": "A Python implementation of an exact algorithm for enumerating minimal hitting sets, including matrix conversion and permutation utilities plus experimental tools for comparing runtime, memory usage, and result quality.",
     "tech": ["Python", "NumPy", "pandas", "scikit-learn", "Matplotlib"]
   },
   "ML": {
-    "summary": "A machine-learning study using the UCI Secondary Mushroom dataset to classify mushrooms as edible or poisonous, comparing supervised models, clustering, and tuned pipelines.",
+    "summary": "A machine-learning study built around the UCI Secondary Mushroom dataset to classify mushrooms as edible or poisonous, with preprocessing, supervised-model comparison, clustering analysis, and hyperparameter-tuned pipelines.",
     "tech": ["Python", "Jupyter", "scikit-learn", "XGBoost", "Optuna"]
   },
   "Programmazione-web": {
     "title": "Association Website",
-    "summary": "Web application for Tribù dei Rumori APS, combining public association pages with member registration, profiles, and a members-only voting area.",
+    "summary": "A Laravel web application for Tribù dei Rumori APS that combines public association information with member registration and profiles, protected access, and a dedicated members-only voting area.",
     "tech": ["PHP", "Laravel", "Blade", "Vite"]
   },
   "IUM": {
     "title": "Human-Machine Interaction",
-    "summary": "A human-computer interaction project evaluating and redesigning MyCimer, a rental-listing platform, with proposals for search, listing publication, profiles, chat, and rental management."
+    "summary": "A human-computer interaction project that evaluates MyCimer and proposes an evidence-driven redesign of its rental workflows, covering search, listing publication, profiles, chat, and rental management."
   },
   "DTblocklyGPT": {
-    "summary": "Prototype combining OpenAI ChatGPT and Google Blockly to help non-expert users define collaborative robot pick-and-place tasks through natural language and blocks.",
+    "summary": "A prototype that combines OpenAI ChatGPT with Google Blockly to help non-expert users describe collaborative robot pick-and-place tasks in natural language, inspect the generated block workflow, and configure its execution.",
     "tech": ["TypeScript", "React", "Blockly", "Python", "Django", "OpenAI"]
   },
   "Collaborative-Human-Aware-Robotic-Manipulation": {
-    "summary": "ROS 2 and Gazebo workspace for simulating a collaborative human-robot task, with robot and environment models and event-driven coordination.",
+    "summary": "A ROS 2 and Gazebo simulation workspace for a human-aware collaborative manipulation task, integrating robot and environment models with event-driven coordination and perception-aware execution.",
     "tech": ["Python", "ROS 2", "Gazebo", "OpenCV", "MediaPipe"]
   },
   "GNN_goal_recognition": {
-    "summary": "Desktop toolkit for generating, visualizing, and analyzing grid-map path datasets for Graph Neural Network-based goal-recognition experiments.",
+    "summary": "A desktop toolkit for generating, visualizing, and analyzing grid-map path datasets used in Graph Neural Network-based goal-recognition experiments, from dataset preparation through interactive inspection.",
     "tech": ["Python", "PyQt6", "Jupyter", "PyTorch Geometric"]
   },
   "PDDLProblem": {
     "title": "PDDL Problem",
-    "summary": "Collection of PDDL problem formulations for a range of automated-planning tasks, ready to use as inputs to a PDDL planner."
+    "summary": "A collection of PDDL problem formulations for different automated-planning scenarios, organized as reusable planner inputs that specify initial states, goals, and domain-specific constraints."
   },
   "DogGo_mobile_app": {
     "include": true,
     "repository": "NikPoll99/DogGo_mobile_app",
     "title": "DogGo",
-    "summary": "Kotlin Android mobile app using Ktor, Firebase, and Supabase.",
+    "summary": "A Kotlin Android application for dog-focused mobile experiences, integrating Ktor networking with Firebase and Supabase services for application data, authentication, and cloud-backed interactions.",
     "tech": ["Kotlin", "Android", "Ktor", "Firebase", "Supabase"]
   },
   "BarattoProject5.0": {
     "include": true,
     "repository": "NikPoll99/BarattoProject5.0",
     "title": "Baratto Project",
-    "summary": "Java application for managing an object-exchange platform, with configurable item categories, listings, and trade proposals.",
+    "summary": "A Java application for managing an object-exchange platform, with configurable item categories, listing management, and structured trade proposals that help users organize and negotiate exchanges.",
     "tech": ["Java", "Maven"]
   },
   "uniBSpotted": {
     "include": true,
     "repository": "marco-lizza/uniBSpotted",
-    "title": "UniBSpotted",
-    "summary": "A university-focused Telegram bot with message handling and content moderation, supported by a small web component.",
+    "title": "uniBSpotted",
+    "summary": "A university-focused Telegram bot that handles anonymous community posts, routes and moderates submitted content, and exposes supporting web functionality for a small, accessible campus community platform.",
     "tech": ["Python", "python-telegram-bot", "Flask"],
     "website": "https://unibspotted.altervista.org/public/"
   },
   "sito-web-agent-italia": {
     "include": true,
     "repository": "NikPoll99/sito-web-agent-italia",
-    "title": "Agent Italia",
-    "summary": "Website for Agent Italia.",
+    "title": "Agent Italia website",
+    "summary": "The public website for Agent Italia, presenting the organization and its services through a clear, responsive web experience tailored to visitors and prospective clients.",
     "tech": [],
     "website": "https://agentitalia.it/"
   }

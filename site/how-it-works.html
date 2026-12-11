@@ -15,7 +15,6 @@
     <nav aria-label="Main navigation">
       <a href="index.html#projects">Projects <span aria-hidden="true">↓</span></a>
       <a href="how-it-works.html" aria-current="page">How it works</a>
-      <a href="privacy.html">Privacy</a>
       <a href="https://github.com/NikPoll99" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -24,7 +23,7 @@
     <section class="how-intro" aria-labelledby="page-title">
       <p class="eyebrow">A simple project portfolio</p>
       <h1 id="page-title">How it works<span class="heading-period">.</span></h1>
-      <p class="how-lead">Project information is prepared before publication. The browser then loads that data and displays the project cards.</p>
+      <p class="how-lead">GitHub repositories are discovered automatically. An update on GitHub triggers the build, refreshes the project data, and publishes the portfolio.</p>
     </section>
 
     <section class="how-section" aria-labelledby="pipeline-heading">
@@ -35,22 +34,12 @@
         </div>
       </div>
       <ol class="pipeline-steps">
-        <li><strong>Project information</strong><span>Public repository details and selected descriptions are gathered.</span></li>
-        <li><strong>Selection and edits</strong><span>Build rules and <code>overrides.json</code> choose projects and set their titles, descriptions, technologies, and links.</span></li>
-        <li><strong>Published data</strong><span>A JSON file provides the project details used by the portfolio.</span></li>
-        <li><strong>Portfolio page</strong><span>The browser displays the cards. Search and technology filters run on the page.</span></li>
+        <li><strong>GitHub repositories</strong><span>Public repositories are found automatically, together with their names, descriptions, languages, topics, and update dates.</span></li>
+        <li><strong>Selection and edits</strong><span>Portfolio rules and <code>overrides.json</code> choose the projects and customize titles, summaries, technologies, demos, and links.</span></li>
+        <li><strong>Automatic build</strong><span>Every push and a daily scheduled run collect fresh repository data, generate <code>projects.json</code>, and prepare the site for publication.</span></li>
+        <li><strong>Portfolio refresh</strong><span>The updated site is deployed automatically. The browser loads the project data and provides search and technology filters.</span></li>
       </ol>
-      <p class="prose">Public repositories are included by default; private projects must be explicitly selected. Featured projects appear first and are marked with the site's accent border.</p>
-    </section>
-
-    <section class="how-section" aria-labelledby="privacy-summary-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Your data</p>
-          <h2 id="privacy-summary-heading">Privacy at a glance</h2>
-        </div>
-      </div>
-      <p class="prose">This static portfolio has no accounts, contact forms, analytics, or configured tracking cookies. Project links open external websites, which have their own privacy practices. Read the <a href="privacy.html">privacy notice</a> for information about hosting and data protection rights.</p>
+      <p class="prose">Public repositories are included through portfolio rules, while private or manually managed projects can be explicitly selected. Featured repositories appear first and remain marked with the site's accent border.</p>
     </section>
   </main>
 
