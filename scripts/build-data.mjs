@@ -27,7 +27,7 @@ const api = async (p) => {
 async function allRepos() {
   const out = [];
   for (let page = 1; ; page++) {
-    const batch = await api(`/user/repos?affiliation=owner&per_page=100&page=${page}`);
+    const batch = await api(`/user/repos?affiliation=owner,collaborator&per_page=100&page=${page}`);
     out.push(...batch);
     if (batch.length < 100) return out;
   }
@@ -84,6 +84,7 @@ let overrides = {};
 try { overrides = JSON.parse(await readFile("content/overrides.json", "utf8")); } catch {}
 
 const META = new Set(["portfolio", "featured", "no-portfolio"]);
+const user = await api("/user");
 const all = await allRepos();
 const exclusions = {
   fork: 0,
@@ -96,11 +97,17 @@ const exclusions = {
 const repos = [];
 
 for (const r of all) {
+  const o = overrides[r.name] ?? {};
+  const hasPortfolioTopic = r.topics.includes("portfolio");
+  const explicitlyIncluded = o.include === true;
+  const isOwner = r.owner.login.toLowerCase() === user.login.toLowerCase();
+
   if (r.fork) exclusions.fork++;
   else if (r.archived) exclusions.archived++;
   else if (r.name === `${r.owner.login}.github.io`) exclusions.other++;
   else if (r.topics.includes("no-portfolio")) exclusions.noPortfolio++;
-  else if (r.private && !r.topics.includes("portfolio")) exclusions.privateWithoutTopic++;
+  else if (r.private && !hasPortfolioTopic && !explicitlyIncluded) exclusions.privateWithoutTopic++;
+  else if (!isOwner && !explicitlyIncluded && !(r.private && hasPortfolioTopic)) exclusions.other++;
   else repos.push(r);
 }
 

@@ -59,7 +59,8 @@ Default rules:
 * Public repositories are included automatically.
 * Forks and archived repositories are always excluded.
 * The `NikPoll99.github.io` repository is excluded.
-* Private repositories appear only with the `portfolio` topic and have no code link.
+* Private repositories appear when they have the `portfolio` topic, or when `include: true` is set in `content/overrides.json`; they have no code link.
+* Repositories owned by someone else are not included automatically. Add an override with `include: true` to feature a repository you can access as a collaborator.
 * Technologies are derived from the repository's languages (the top four by code volume) and its other topics (e.g. `react`, `docker`). The `portfolio`, `featured`, and `no-portfolio` topics are not shown as technologies.
 * `tech` in `content/overrides.json` replaces detected languages and topics.
 * Expand **Filter projects** to search project names, descriptions, and technologies or select multiple technologies. Selected technologies use OR logic; text search narrows those results.
@@ -111,6 +112,7 @@ Correct or enrich a project without changing its original repository:
     "title": "A more descriptive title",
     "summary": "A concise description of what the project does and why it is interesting.",
     "tech": ["Python", "FastAPI", "Docker"],
+    "include": true,
     "demo": "https://example.com",
     "hidden": false
   }
@@ -122,6 +124,7 @@ Correct or enrich a project without changing its original repository:
 | `title` | Replaces the repository name as the title |
 | `summary` | Description shown on the card (takes precedence over all other sources) |
 | `tech` | Replaces the automatically detected technologies |
+| `include` | Set to `true` to include a repository you can access but do not own, including a private collaborator repository without the `portfolio` topic |
 | `demo` | Link to an online demo |
 | `hidden` | Set to `true` to hide the project |
 
