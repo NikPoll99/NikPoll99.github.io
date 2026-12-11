@@ -1,16 +1,11 @@
 <!doctype html>
-<html lang="en" data-build-info="0">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111310">
-  <meta name="description" content="How Nicolas's portfolio collects, filters, and publishes project data.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="How the portfolio works — Nicolas">
-  <meta property="og:description" content="Architecture, publishing pipeline, and real data from the latest build.">
-  <meta property="og:url" content="https://nikpoll99.github.io/how-it-works.html">
-  <link rel="canonical" href="https://nikpoll99.github.io/how-it-works.html">
-  <title>How the portfolio works — Nicolas</title>
+  <meta name="description" content="How projects are selected, published, and displayed on Nicolas's portfolio.">
+  <title>How it works — Nicolas</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,147 +15,42 @@
     <nav aria-label="Main navigation">
       <a href="index.html#projects">Projects <span aria-hidden="true">↓</span></a>
       <a href="how-it-works.html" aria-current="page">How it works</a>
+      <a href="privacy.html">Privacy</a>
       <a href="https://github.com/NikPoll99" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main class="how-page">
     <section class="how-intro" aria-labelledby="page-title">
-      <p class="eyebrow">Architecture / portfolio</p>
+      <p class="eyebrow">A simple project portfolio</p>
       <h1 id="page-title">How it works<span class="heading-period">.</span></h1>
-      <p class="how-lead">A static pipeline collects project metadata, filters it during the build, and publishes only the data intended for the portfolio.</p>
+      <p class="how-lead">Project information is prepared before publication. The browser then loads that data and displays the project cards.</p>
     </section>
 
     <section class="how-section" aria-labelledby="pipeline-heading">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">From repository to browser</p>
-          <h2 id="pipeline-heading">The pipeline</h2>
+          <p class="eyebrow">From project to page</p>
+          <h2 id="pipeline-heading">The process</h2>
         </div>
       </div>
-      <figure class="pipeline">
-        <svg class="pipeline-svg" viewBox="0 0 1000 250" aria-hidden="true" focusable="false">
-          <path class="pipeline-path" d="M164 95H232M354 95H422M544 95H612M734 95H802"/>
-          <circle class="pipeline-pulse" cx="197" cy="95" r="5"/>
-          <circle class="pipeline-pulse" cx="387" cy="95" r="5"/>
-          <circle class="pipeline-pulse" cx="577" cy="95" r="5"/>
-          <circle class="pipeline-pulse" cx="767" cy="95" r="5"/>
-          <g class="pipeline-node">
-            <rect x="34" y="46" width="130" height="98" rx="3"/>
-            <text class="pipeline-title" x="99" y="87">Actions</text>
-            <text class="pipeline-caption" x="99" y="111">starts the build</text>
-          </g>
-          <g class="pipeline-node">
-            <rect x="224" y="46" width="130" height="98" rx="3"/>
-            <text class="pipeline-title" x="289" y="87">build-data.mjs</text>
-            <text class="pipeline-caption" x="289" y="111">reads and filters</text>
-          </g>
-          <g class="pipeline-node">
-            <rect x="414" y="46" width="130" height="98" rx="3"/>
-            <text class="pipeline-title" x="479" y="87">projects.json</text>
-            <text class="pipeline-caption" x="479" y="111">publishable data</text>
-          </g>
-          <g class="pipeline-node">
-            <rect x="604" y="46" width="130" height="98" rx="3"/>
-            <text class="pipeline-title" x="669" y="87">Pages</text>
-            <text class="pipeline-caption" x="669" y="111">publishes site/</text>
-          </g>
-          <g class="pipeline-node">
-            <rect x="794" y="46" width="130" height="98" rx="3"/>
-            <text class="pipeline-title" x="859" y="87">Browser</text>
-            <text class="pipeline-caption" x="859" y="111">shows projects</text>
-          </g>
-        </svg>
-        <figcaption class="eyebrow">Publishing flow</figcaption>
-      </figure>
-      <ol class="pipeline-steps" aria-label="Text description of the pipeline">
-        <li><strong>GitHub Actions</strong><span>Starts the build on a push, on schedule, or on manual request.</span></li>
-        <li><strong>build-data.mjs</strong><span>Reads GitHub metadata and applies the inclusion rules.</span></li>
-        <li><strong>projects.json</strong><span>Contains the selected data used for portfolio cards.</span></li>
-        <li><strong>GitHub Pages</strong><span>Publishes the static files from <code>site/</code>.</span></li>
-        <li><strong>Browser</strong><span>Loads the JSON and renders projects without calling the GitHub API.</span></li>
+      <ol class="pipeline-steps">
+        <li><strong>Project information</strong><span>Public repository details and selected descriptions are gathered.</span></li>
+        <li><strong>Selection and edits</strong><span>Build rules and <code>overrides.json</code> choose projects and set their titles, descriptions, technologies, and links.</span></li>
+        <li><strong>Published data</strong><span>A JSON file provides the project details used by the portfolio.</span></li>
+        <li><strong>Portfolio page</strong><span>The browser displays the cards. Search and technology filters run on the page.</span></li>
       </ol>
-
-      <p class="build-summary" id="build-summary" aria-live="polite">The latest build data appears here when available; the pipeline description remains useful without it.</p>
-      <dl class="metric-grid" id="build-stats" hidden>
-        <div><dt>Latest build</dt><dd id="metric-built-at"></dd></div>
-        <div><dt>Duration</dt><dd id="metric-duration"></dd></div>
-        <div><dt>Repositories read</dt><dd id="metric-repos-read"></dd></div>
-        <div><dt>Projects published</dt><dd id="metric-included"></dd></div>
-        <div><dt>GitHub API requests</dt><dd id="metric-requests"></dd></div>
-        <div><dt>Rate limit remaining</dt><dd id="metric-rate-limit"></dd></div>
-        <div><dt>Commit</dt><dd><a id="metric-commit" hidden></a><span id="metric-commit-missing">Unavailable</span></dd></div>
-        <div><dt>Trigger</dt><dd id="metric-trigger"></dd></div>
-      </dl>
+      <p class="prose">Public repositories are included by default; private projects must be explicitly selected. Featured projects appear first and are marked with the site's accent border.</p>
     </section>
 
-    <section class="how-section" aria-labelledby="privacy-heading">
+    <section class="how-section" aria-labelledby="privacy-summary-heading">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Data boundaries</p>
-          <h2 id="privacy-heading">What does NOT make it into the site</h2>
+          <p class="eyebrow">Your data</p>
+          <h2 id="privacy-summary-heading">Privacy at a glance</h2>
         </div>
       </div>
-      <div class="prose">
-        <p>The API token stays in GitHub Actions <em>secrets</em>: the build process uses it, but it is never written to published files or sent to the browser. The generated summary contains aggregate counts only, never the names of excluded or private repositories.</p>
-        <p>For a private repository, the portfolio reads only the text explicitly provided in the <code>&lt;!-- portfolio: ... --&gt;</code> block (or a summary in <code>overrides.json</code>). It does not extract paragraphs or descriptions automatically from a private README; published private projects have no code link.</p>
-        <p>Visibility is controlled with topics: public repositories are included by default, while private ones are included only with the <code>portfolio</code> topic. The <code>no-portfolio</code> topic excludes a repository. Forks, archived repositories, and projects marked as hidden in overrides are not published.</p>
-      </div>
-      <p class="build-summary">Latest build counts (no repository names):</p>
-      <dl class="metric-grid exclusion-grid" id="exclusion-stats" hidden>
-        <div><dt>Total excluded</dt><dd id="metric-excluded"></dd></div>
-        <div><dt>Fork</dt><dd id="exclude-fork"></dd></div>
-        <div><dt>Archived</dt><dd id="exclude-archived"></dd></div>
-        <div><dt>no-portfolio topic</dt><dd id="exclude-no-portfolio"></dd></div>
-        <div><dt>Hidden in overrides</dt><dd id="exclude-hidden"></dd></div>
-        <div><dt>Private without portfolio topic</dt><dd id="exclude-private"></dd></div>
-        <div><dt>Other rules</dt><dd id="exclude-other"></dd></div>
-        <div><dt>Private projects published</dt><dd id="metric-private-published"></dd></div>
-        <div><dt>Projects without a description</dt><dd id="metric-no-description"></dd></div>
-      </dl>
-    </section>
-
-    <section class="how-section" aria-labelledby="decisions-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Trade-offs</p>
-          <h2 id="decisions-heading">Design decisions</h2>
-        </div>
-      </div>
-      <ol class="decision-list">
-        <li><h3>Static site, not a backend</h3><p>Simplicity was the reason. The alternative not chosen was a dedicated backend.</p></li>
-        <li><h3>Data generated at build time</h3><p>Efficiency was the reason: the page gets a ready-made JSON file instead of querying the GitHub API from the browser. The alternative not chosen was making API calls from the browser.</p></li>
-        <li><h3>No AI in the pipeline</h3><p>AI is unnecessary for this workflow: the content comes from GitHub data, READMEs, and provided overrides. The alternative not chosen was generating text with AI on every build.</p></li>
-        <li><h3>Vanilla HTML, CSS, and JavaScript</h3><p>Simplicity was the reason. The alternative not chosen was adding a frontend framework.</p></li>
-      </ol>
-    </section>
-
-    <section class="how-section" aria-labelledby="numbers-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Measured during the build</p>
-          <h2 id="numbers-heading">Site metrics</h2>
-        </div>
-      </div>
-      <dl class="metric-grid">
-        <div><dt>Static files published</dt><dd id="metric-site-files">Waiting for build data</dd></div>
-        <div><dt>Total size of <code>site/</code></dt><dd id="metric-site-size">Waiting for build data</dd></div>
-        <div><dt>Cookies and trackers</dt><dd>None configured</dd></div>
-      </dl>
-    </section>
-
-    <section class="how-section project-links" aria-labelledby="source-heading">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Source code</p>
-          <h2 id="source-heading">Explore the code</h2>
-        </div>
-      </div>
-      <p class="prose">The repository contains the data generator, the site, and the deployment workflow.</p>
-      <div class="source-links">
-        <a class="text-link" href="https://github.com/NikPoll99/NikPoll99.github.io" target="_blank" rel="noopener">Public repository <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="https://github.com/NikPoll99/NikPoll99.github.io/blob/main/.github/workflows/deploy.yml" target="_blank" rel="noopener">deploy.yml workflow <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="prose">This static portfolio has no accounts, contact forms, analytics, or configured tracking cookies. Project links open external websites, which have their own privacy practices. Read the <a href="privacy.html">privacy notice</a> for information about hosting and data protection rights.</p>
     </section>
   </main>
 
@@ -168,10 +58,9 @@
     <span>Nicolas <span class="footer-dot">·</span> Computer Engineering</span>
     <div class="footer-links">
       <a href="index.html">Portfolio <span aria-hidden="true">↗</span></a>
+      <a href="privacy.html">Privacy <span aria-hidden="true">↗</span></a>
       <a href="https://github.com/NikPoll99" target="_blank" rel="noopener">Find me on GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
-
-  <script src="how-it-works.js"></script>
 </body>
 </html>

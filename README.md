@@ -17,9 +17,9 @@ GitHub Actions (daily, on every push, or manually)
             └─ the static website reads projects.json and displays the cards
 ```
 
-The token is never included in the website: it stays in the Actions secrets. The browser reads the generated `projects.json` and `build-info.json` files.
+The token is never included in the website: it stays in the Actions secrets. The browser reads the generated `projects.json` file.
 
-The [How it works](https://nikpoll99.github.io/how-it-works.html) page shows aggregate counts, API request and rate-limit data, commit/build metadata, and the measured size of published files. Its build summary does not contain repository names, tokens, or private repository details.
+The [How it works](https://nikpoll99.github.io/how-it-works.html) page explains how project data reaches the portfolio. The [privacy notice](https://nikpoll99.github.io/privacy.html) describes hosting and visitor data.
 
 ## Repository structure
 
@@ -31,7 +31,8 @@ The [How it works](https://nikpoll99.github.io/how-it-works.html) page shows agg
 ├── content/overrides.json         # manual corrections and text
 ├── site/                          # static website source
 │   ├── index.html
-│   ├── how-it-works.html          # architecture and latest build metrics
+│   ├── how-it-works.html          # explains project selection and display
+│   ├── privacy.html               # visitor privacy notice (complete placeholders)
 │   ├── style.css
 │   ├── app.js
 │   └── data/
@@ -40,7 +41,7 @@ The [How it works](https://nikpoll99.github.io/how-it-works.html) page shows agg
 └── README.md
 ```
 
-Only files from `site/` are published; Actions stages a copy in `site-publish/` and enables the build-data request there. This README, the scripts, and `content/` are not served by the website.
+Only files from `site/` are published; Actions stages a copy in `site-publish/`. This README, the scripts, and `content/` are not served by the website.
 
 ---
 
@@ -115,6 +116,7 @@ Correct or enrich a project without changing its original repository:
     "tech": ["Python", "FastAPI", "Docker"],
     "include": true,
     "demo": "https://example.com",
+    "website": "https://project.example",
     "hidden": false
   }
 }
@@ -128,6 +130,7 @@ Correct or enrich a project without changing its original repository:
 | `include` | Set to `true` to opt in a fork or a repository not discovered by the build token. For a repository the token cannot list, provide `title`, `summary`, and `tech` to add it manually as a private project without a code link |
 | `repository` | Optional full `owner/repo` name to apply the override only to that repository when names collide |
 | `demo` | Link to an online demo |
+| `website` | Optional external project website link shown on the card |
 | `hidden` | Set to `true` to hide the project |
 
 For private repositories, the GitHub `description` is never published. The displayed text comes only from `summary` or the `<!-- portfolio: ... -->` block in the README (see below).
@@ -195,7 +198,7 @@ PORTFOLIO_TOKEN=$(gh auth token) node scripts/build-data.mjs
 npx serve site-publish
 ```
 
-To check the static fallback, serve `site/` before generating data and open `how-it-works.html`; it makes no request for `build-info.json` and shows no numbers. To check live metrics, run both build commands and serve `site-publish/`. This separate staging copy enables the request only after the JSON has been generated, so the missing-file fallback produces no console error.
+Run both build commands and serve `site-publish/` to preview the generated projects and staged website locally.
 
 The files in `site/data/` and the `site-publish/` staging directory are generated. Do not edit them manually; you can add them to `.gitignore` if you prefer, since the Action regenerates them for every deployment.
 

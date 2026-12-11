@@ -43,7 +43,7 @@ function render() {
   }
 
   grid.innerHTML = list.map((project, index) => `
-    <article class="card">
+    <article class="card${project.featured ? " featured" : ""}">
       <div class="card-topline">
         <span class="card-number">${String(index + 1).padStart(2, "0")}</span>
         ${project.featured ? "<span>SELECTED</span>" : ""}
@@ -54,6 +54,7 @@ function render() {
       <div class="links">
         ${isSafeHttpUrl(project.url) ? `<a href="${esc(project.url)}" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>` : ""}
         ${isSafeHttpUrl(project.demo) ? `<a href="${esc(project.demo)}" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>` : ""}
+        ${isSafeHttpUrl(project.website) ? `<a href="${esc(project.website)}" target="_blank" rel="noopener">Website <span aria-hidden="true">↗</span></a>` : ""}
       </div>
     </article>`).join("");
   updateFilterControls();

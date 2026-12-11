@@ -67,6 +67,15 @@
     "repository": "marco-lizza/uniBSpotted",
     "title": "UniBSpotted",
     "summary": "A university-focused Telegram bot with message handling and content moderation, supported by a small web component.",
-    "tech": ["Python", "python-telegram-bot", "Flask"]
+    "tech": ["Python", "python-telegram-bot", "Flask"],
+    "website": "https://unibspotted.altervista.org/public/"
+  },
+  "sito-web-agent-italia": {
+    "include": true,
+    "repository": "NikPoll99/sito-web-agent-italia",
+    "title": "Agent Italia",
+    "summary": "Website for Agent Italia.",
+    "tech": [],
+    "website": "https://agentitalia.it/"
   }
 }
