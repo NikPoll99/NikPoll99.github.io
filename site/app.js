@@ -46,7 +46,7 @@ function render() {
     <article class="card${project.featured ? " featured" : ""}">
       <div class="card-topline">
         <span class="card-number">${String(index + 1).padStart(2, "0")}</span>
-        ${project.featured ? '<svg class="featured-pin" viewBox="0 0 24 24" role="img" aria-label="Featured project" title="Featured project"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.88 6.5 12.5 6.5 12.5s6.5-7.62 6.5-12.5A6.5 6.5 0 0 0 12 2.5Zm0 9.25A2.75 2.75 0 1 1 12 6.25a2.75 2.75 0 0 1 0 5.5Z"/></svg>' : ""}
+        ${project.featured ? '<svg class="featured-pin" viewBox="0 0 24 24" role="img" aria-label="Pinned project" title="Pinned project"><path d="M7 2h10v3H7V2Zm1 4h8l-1.5 5.5V15l2 2v1H7.5v-1l2-2v-3.5L7.5 6H8Zm3.5 12h1v4h-1v-4Z"/></svg>' : ""}
       </div>
       <h3>${esc(project.title)} ${project.private ? '<small class="lock">Private</small>' : ""}</h3>
       <p>${esc(project.summary || "")}</p>

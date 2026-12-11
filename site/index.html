@@ -75,7 +75,10 @@
       <details class="project-filters">
         <summary>Filter projects <span id="active-filter-count" class="active-filter-count"></span></summary>
         <div class="filter-panel">
-          <input id="project-search" type="search" placeholder="Search project names, descriptions, or technologies">
+          <div class="search-filter">
+            <label class="search-label" for="project-search">Search projects</label>
+            <input id="project-search" type="search" placeholder="Name, description, or technology">
+          </div>
           <div class="filter-heading">
             <h3>Technologies</h3>
             <button type="button" id="clear-tech-filter" class="clear-filter" disabled>Clear filters</button>
