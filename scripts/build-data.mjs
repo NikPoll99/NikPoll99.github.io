@@ -86,6 +86,12 @@ try { overrides = JSON.parse(await readFile("content/overrides.json", "utf8")); 
 const META = new Set(["portfolio", "featured", "no-portfolio"]);
 const user = await api("/user");
 const all = await allRepos();
+const overrideFor = (repo) => {
+  const override = overrides[repo.name] ?? {};
+  return override.repository && override.repository.toLowerCase() !== repo.full_name.toLowerCase()
+    ? {}
+    : override;
+};
 const exclusions = {
   fork: 0,
   archived: 0,
@@ -97,12 +103,12 @@ const exclusions = {
 const repos = [];
 
 for (const r of all) {
-  const o = overrides[r.name] ?? {};
+  const o = overrideFor(r);
   const hasPortfolioTopic = r.topics.includes("portfolio");
   const explicitlyIncluded = o.include === true;
   const isOwner = r.owner.login.toLowerCase() === user.login.toLowerCase();
 
-  if (r.fork) exclusions.fork++;
+  if (r.fork && !explicitlyIncluded) exclusions.fork++;
   else if (r.archived) exclusions.archived++;
   else if (r.name === `${r.owner.login}.github.io`) exclusions.other++;
   else if (r.topics.includes("no-portfolio")) exclusions.noPortfolio++;
@@ -115,7 +121,7 @@ for (const r of all) {
 
 const projects = [];
 for (const r of repos) {
-  const o = overrides[r.name] ?? {};
+  const o = overrideFor(r);
   if (o.hidden) {
     exclusions.hidden++;
     continue;
@@ -145,6 +151,41 @@ for (const r of repos) {
     stars: r.private ? 0 : r.stargazers_count,
     updated: r.pushed_at,
   });
+}
+
+let manuallyIncluded = 0;
+for (const [name, o] of Object.entries(overrides)) {
+  const isListed = all.some((r) =>
+    r.name === name &&
+    (!o.repository || o.repository.toLowerCase() === r.full_name.toLowerCase())
+  );
+  if (o.include !== true || isListed) continue;
+  if (o.hidden) {
+    exclusions.hidden++;
+    continue;
+  }
+  if (
+    typeof o.title !== "string" ||
+    typeof o.summary !== "string" ||
+    !Array.isArray(o.tech) ||
+    o.tech.some((technology) => typeof technology !== "string")
+  ) {
+    throw new Error(`Manual project override "${name}" requires title, summary, and tech`);
+  }
+
+  projects.push({
+    name,
+    title: o.title,
+    summary: o.summary,
+    tech: o.tech,
+    url: null,
+    demo: o.demo ?? null,
+    private: true,
+    featured: false,
+    stars: 0,
+    updated: null,
+  });
+  manuallyIncluded++;
 }
 
 projects.sort((a, b) => b.featured - a.featured || new Date(b.updated) - new Date(a.updated));
@@ -182,6 +223,7 @@ const buildInfo = {
   repositories: {
     read: all.length,
     included: projects.length,
+    manuallyIncluded,
     excluded: Object.values(exclusions).reduce((total, count) => total + count, 0),
     exclusions,
     privatePublished: projects.filter((project) => project.private).length,

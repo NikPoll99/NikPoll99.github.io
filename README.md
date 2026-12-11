@@ -53,14 +53,15 @@ Project visibility is controlled using **topics** on GitHub repositories.
 | Show a **private** repository (without a code link) | `portfolio` |
 | **Feature** a project (show it first with a colored border) | `featured` |
 | **Exclude** a public repository | `no-portfolio` |
+| Show a **fork** | Set `"include": true` in `content/overrides.json` |
 
 Default rules:
 
 * Public repositories are included automatically.
-* Forks and archived repositories are always excluded.
+* Forks are excluded by default; a fork can be explicitly included with `"include": true`. Archived repositories are always excluded.
 * The `NikPoll99.github.io` repository is excluded.
 * Private repositories appear when they have the `portfolio` topic, or when `include: true` is set in `content/overrides.json`; they have no code link.
-* Repositories owned by someone else are not included automatically. Add an override with `include: true` to feature a repository you can access as a collaborator.
+* Repositories owned by someone else are not included automatically. Add an override with `include: true` to feature one; if the build token cannot list it, the title, summary, and technologies in the override are used to create its card manually.
 * Technologies are derived from the repository's languages (the top four by code volume) and its other topics (e.g. `react`, `docker`). The `portfolio`, `featured`, and `no-portfolio` topics are not shown as technologies.
 * `tech` in `content/overrides.json` replaces detected languages and topics.
 * Expand **Filter projects** to search project names, descriptions, and technologies or select multiple technologies. Selected technologies use OR logic; text search narrows those results.
@@ -124,7 +125,8 @@ Correct or enrich a project without changing its original repository:
 | `title` | Replaces the repository name as the title |
 | `summary` | Description shown on the card (takes precedence over all other sources) |
 | `tech` | Replaces the automatically detected technologies |
-| `include` | Set to `true` to include a repository you can access but do not own, including a private collaborator repository without the `portfolio` topic |
+| `include` | Set to `true` to opt in a fork or a repository not discovered by the build token. For a repository the token cannot list, provide `title`, `summary`, and `tech` to add it manually as a private project without a code link |
+| `repository` | Optional full `owner/repo` name to apply the override only to that repository when names collide |
 | `demo` | Link to an online demo |
 | `hidden` | Set to `true` to hide the project |
 
@@ -217,7 +219,7 @@ The files in `site/data/` and the `site-publish/` staging directory are generate
 
 * **The token expires** (after at most one year). Add a reminder to your calendar. To renew it, generate a new token and update the `PORTFOLIO_TOKEN` secret.
 * **A new public project:** appears within 24 hours, or immediately after *Run workflow*.
-* **A new private project to show:** add the `portfolio` topic and rerun the workflow.
+* **A new private project to show:** add the `portfolio` topic, or use `include: true` in `overrides.json` for a repository you can access as a collaborator, then rerun the workflow.
 * **Custom domain (optional):** Settings → Pages → Custom domain.
 
 ## Common issues
@@ -225,8 +227,9 @@ The files in `site/data/` and the `site-publish/` staging directory are generate
 | Symptom | Likely cause | Solution |
 |---|---|---|
 | The Action fails with `401` | The token has expired or the secret is incorrect | Generate a new token and update `PORTFOLIO_TOKEN` |
-| A private repository does not appear | It is missing the `portfolio` topic, or the token cannot access it | Add the topic and check *All repositories* in the token settings |
-| A public repository does not appear | It is a fork, archived, marked `no-portfolio`, or has `"hidden": true` | Check the topics and `overrides.json` |
+| A private repository you own does not appear | It is missing the `portfolio` topic, or the token cannot access it | Add the topic and check *All repositories* in the token settings |
+| A private collaborator repository does not appear | It is missing `include: true` or its manual override has no title, summary, or technologies | Add `include: true`, `title`, `summary`, and `tech` to its override; the workflow does not need access to the private repository |
+| A public repository does not appear | It is a fork, archived, marked `no-portfolio`, or has `"hidden": true` | Check the topics and `overrides.json`; set `"include": true` to opt in a fork |
 | A card has no description | A private repository has no `portfolio` README block or override, or its README is empty or contains only badges and headings | Add `<!-- portfolio: ... -->` to the project README or set a `summary` in `overrides.json` |
 | Deployment fails with a Pages error | The Pages source is not set to GitHub Actions | Go to Settings → Pages → Source: GitHub Actions |
 | The website does not change after a topic update | The website has not been rebuilt yet | Run the workflow manually, then reload with Ctrl+Shift+R |

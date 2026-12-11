@@ -48,8 +48,23 @@
     "title": "PDDL Problem",
     "summary": "Collection of PDDL problem formulations for a range of automated-planning tasks, ready to use as inputs to a PDDL planner."
   },
+  "DogGo_mobile_app": {
+    "include": true,
+    "repository": "NikPoll99/DogGo_mobile_app",
+    "title": "DogGo",
+    "summary": "Kotlin Android mobile app using Ktor, Firebase, and Supabase.",
+    "tech": ["Kotlin", "Android", "Ktor", "Firebase", "Supabase"]
+  },
+  "BarattoProject5.0": {
+    "include": true,
+    "repository": "NikPoll99/BarattoProject5.0",
+    "title": "Baratto Project",
+    "summary": "Java application for managing an object-exchange platform, with configurable item categories, listings, and trade proposals.",
+    "tech": ["Java", "Maven"]
+  },
   "uniBSpotted": {
     "include": true,
+    "repository": "marco-lizza/uniBSpotted",
     "title": "UniBSpotted",
     "summary": "A university-focused Telegram bot with message handling and content moderation, supported by a small web component.",
     "tech": ["Python", "python-telegram-bot", "Flask"]
