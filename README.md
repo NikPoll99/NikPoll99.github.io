@@ -65,7 +65,7 @@ Default rules:
 * Repositories owned by someone else are not included automatically. Add an override with `include: true` to feature one; if the build token cannot list it, the title, summary, and technologies in the override are used to create its card manually.
 * Technologies are derived from the repository's languages (the top four by code volume) and its other topics (e.g. `react`, `docker`). The `portfolio`, `featured`, and `no-portfolio` topics are not shown as technologies.
 * `tech` in `content/overrides.json` replaces detected languages and topics.
-* Expand **Filter projects** to search project names, descriptions, and technologies or select multiple technologies. Selected technologies use OR logic; text search narrows those results.
+* Expand **Filter projects** to search project names, descriptions, and technologies or select multiple technologies. The six most-used technologies appear first; choose **Show more** to reveal the rest. Selected technologies use OR logic; text search narrows those results.
 
 ### Add or remove a topic
 

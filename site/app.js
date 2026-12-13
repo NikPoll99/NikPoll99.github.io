@@ -3,9 +3,12 @@ const technologyButtons = document.getElementById("technology-buttons");
 const clearFilterButton = document.getElementById("clear-tech-filter");
 const searchInput = document.getElementById("project-search");
 const activeFilterCount = document.getElementById("active-filter-count");
+const toggleTechnologyListButton = document.getElementById("toggle-tech-list");
+const INITIAL_VISIBLE_TECHNOLOGIES = 6;
 let data = [];
 let selectedTechnologies = new Set();
 let searchQuery = "";
+let allTechnologiesVisible = false;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -70,7 +73,9 @@ function renderTechnologyButtons() {
   }
 
   technologyButtons.replaceChildren();
-  for (const [technology, count] of [...counts].sort(([a], [b]) => a.localeCompare(b))) {
+  const sortedTechnologies = [...counts].sort(([technologyA, countA], [technologyB, countB]) =>
+    countB - countA || technologyA.localeCompare(technologyB));
+  for (const [technology, count] of sortedTechnologies) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "technology-button";
@@ -80,12 +85,26 @@ function renderTechnologyButtons() {
     button.addEventListener("click", () => toggleTechnology(technology));
     technologyButtons.append(button);
   }
+  updateTechnologyVisibility();
 }
 
 function updateTechnologyButtons() {
   for (const button of technologyButtons.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(selectedTechnologies.has(button.dataset.technology)));
   }
+  updateTechnologyVisibility();
+}
+
+function updateTechnologyVisibility() {
+  const buttons = [...technologyButtons.querySelectorAll("button")];
+  for (const [index, button] of buttons.entries()) {
+    button.hidden = !allTechnologiesVisible &&
+      index >= INITIAL_VISIBLE_TECHNOLOGIES &&
+      !selectedTechnologies.has(button.dataset.technology);
+  }
+  toggleTechnologyListButton.hidden = buttons.length <= INITIAL_VISIBLE_TECHNOLOGIES;
+  toggleTechnologyListButton.textContent = allTechnologiesVisible ? "Show less" : "Show more";
+  toggleTechnologyListButton.setAttribute("aria-expanded", String(allTechnologiesVisible));
 }
 
 function updateFilterControls() {
@@ -112,6 +131,11 @@ clearFilterButton.addEventListener("click", () => {
 searchInput.addEventListener("input", () => {
   searchQuery = searchInput.value;
   render();
+});
+
+toggleTechnologyListButton.addEventListener("click", () => {
+  allTechnologiesVisible = !allTechnologiesVisible;
+  updateTechnologyVisibility();
 });
 
 fetch("data/projects.json")

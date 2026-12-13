@@ -47,6 +47,10 @@
       <div>
         <p class="eyebrow">A little more</p>
         <h2 id="about-title">About me<span class="heading-period">.</span></h2>
+        <p class="about-description">I'm a computer engineer who enjoys turning curiosity into practical software. I'm
+          especially drawn to emerging technologies, intelligent systems, and projects that bring thoughtful ideas to
+          life. I'm looking for a stimulating role where I can keep learning, contribute to meaningful results, and work
+          with people who value the human side as much as the outcome.</p>
       </div>
       <dl class="personal-details">
         <div>
@@ -59,7 +63,9 @@
         </div>
         <div>
           <dt>Contact</dt>
-          <dd>nicolas.pollastr99@gmail.com</dd>
+          <dd><a class="contact-button" href="mailto:nicolas.pollastri99@gmail.com"
+              aria-label="Email Nicolas at nicolas.pollastri99@gmail.com">Let's talk <span
+                aria-hidden="true">↗</span></a></dd>
         </div>
       </dl>
     </section>
@@ -70,7 +76,11 @@
           <p class="eyebrow">Selected work</p>
           <h2 id="projects-title">Projects<span class="heading-period">.</span></h2>
         </div>
-        <p class="project-count" id="project-count" aria-live="polite"></p>
+        <div class="project-meta">
+          <p class="project-count" id="project-count" aria-live="polite"></p>
+          <p class="project-scan"><span class="scan-track" aria-hidden="true"><span></span></span>Scanning for the next
+            project</p>
+        </div>
       </div>
       <details class="project-filters">
         <summary>Filter projects <span id="active-filter-count" class="active-filter-count"></span></summary>
@@ -85,6 +95,7 @@
           </div>
           <div id="technology-buttons" class="technology-buttons" role="group"
             aria-label="Filter projects by technology"></div>
+          <button type="button" id="toggle-tech-list" class="toggle-tech-list" aria-expanded="false">Show more</button>
         </div>
       </details>
       <section id="grid" class="grid" aria-label="Projects" aria-live="polite"></section>

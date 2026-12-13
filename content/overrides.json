@@ -75,7 +75,7 @@
     "repository": "NikPoll99/sito-web-agent-italia",
     "title": "Agent Italia website",
     "summary": "The public website for Agent Italia, presenting the organization and its services through a clear, responsive web experience tailored to visitors and prospective clients.",
-    "tech": [],
+    "tech": ["PHP", "Laravel", "Blade", "Vite"],
     "website": "https://agentitalia.it/"
   }
 }
