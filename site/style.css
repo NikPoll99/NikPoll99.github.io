@@ -176,11 +176,16 @@ main,
 
 .about {
   display: grid;
+  gap: 30px;
+  padding: 52px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-intro {
+  display: grid;
   grid-template-columns: minmax(220px, .72fr) 1.28fr;
   align-items: start;
   gap: 64px;
-  padding: 52px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .about h2 {
@@ -191,8 +196,8 @@ main,
 }
 
 .about-description {
-  max-width: 390px;
-  margin: 18px 0 0;
+  max-width: 700px;
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: .84rem;
   line-height: 1.75;
@@ -202,7 +207,8 @@ main,
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
-  padding: 4px 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
 }
 
 .personal-details > div {
@@ -226,15 +232,17 @@ main,
 }
 
 .personal-details dd {
-  max-width: 210px;
   margin: 0;
   font-size: .84rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
-.personal-details > div:last-child dd {
-  white-space: nowrap;
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
 }
 
 .contact-button {
@@ -259,6 +267,15 @@ main,
 }
 
 .contact-button span { font-size: .85rem; }
+
+.contact-email {
+  color: var(--muted);
+  font-size: .68rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-email:hover { color: var(--accent); }
 
 .projects { padding: 78px 0 92px; }
 .filter-heading h3 { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
@@ -581,9 +598,9 @@ main,
   .hero h1 { font-size: clamp(3.2rem, 14vw, 5.4rem); }
   .intro { max-width: 370px; font-size: .92rem; }
   .hero-index { bottom: 22px; font-size: .62rem; }
-  .about { grid-template-columns: 1fr; gap: 28px; }
+  .about { gap: 28px; }
+  .about-intro { grid-template-columns: 1fr; gap: 18px; }
   .projects { padding: 60px 0 70px; }
-  .about-description { max-width: 520px; }
 
   .how-intro { padding: 60px 0 44px; }
   .how-section { padding-top: 48px; }
@@ -594,9 +611,9 @@ main,
   .site-header { height: auto; min-height: 68px; flex-wrap: wrap; gap: 12px; padding-block: 14px; }
   .site-header nav { width: 100%; justify-content: space-between; gap: 10px; margin-left: 0; }
   .site-header nav a { font-size: .7rem; }
-  .about { grid-template-columns: 1fr; gap: 28px; padding: 38px 0; }
+  .about { gap: 24px; padding: 38px 0; }
   .about h2 { font-size: 1.8rem; }
-  .personal-details { grid-template-columns: 1fr; }
+  .personal-details { grid-template-columns: 1fr; padding-top: 0; border-top: 0; }
   .personal-details > div {
     min-height: 0;
     padding: 16px 0;
@@ -607,8 +624,6 @@ main,
     padding-top: 0;
     border-top: 0;
   }
-  .personal-details dd { max-width: 100%; }
-  .personal-details > div:last-child dd { white-space: normal; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
   .project-meta { display: flex; align-items: center; gap: 14px; }
   .project-count { margin: 0; }
